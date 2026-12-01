@@ -1,0 +1,634 @@
+/* ==========================================================================
+   MZG Connect — Fresh Bright Emerald & Crisp White Stylesheet
+   - Primary Canvas: #FFFFFF & #F3F7F5 (Soft Pearl Mint-Grey)
+   - Brand Accent: #059669 & #10B981 | Soft Tint: #ECFDF5
+   - Typography & Structure: #0F172A (Deep Slate), #475569, #E2E8F0
+   - Zero-Lag 60fps Animations, 0ms Hover Delay
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --color-canvas: #F3F7F5;
+  --color-surface: #FFFFFF;
+  --color-slate-dark: #0F172A;
+  --color-slate-muted: #475569;
+  --color-border: #E2E8F0;
+
+  --color-emerald: #059669;
+  --color-emerald-bright: #10B981;
+  --color-emerald-hover: #047857;
+  --color-mint: #ECFDF5;
+
+  --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.045);
+  --shadow-card-hover: 0 22px 42px -12px rgba(5, 150, 105, 0.16), 0 0 0 1px rgba(5, 150, 105, 0.25);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--color-surface);
+  color: var(--color-slate-dark);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-surface);
+  color: var(--color-slate-dark);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  letter-spacing: -0.025em;
+}
+
+/* ==========================================================================
+   60fps Scroll Reveal Wrapper (Separated from .business-card hover)
+   ========================================================================== */
+.reveal-wrap {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-wrap.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.delay-1 { transition-delay: 80ms; }
+.delay-2 { transition-delay: 160ms; }
+
+/* ==========================================================================
+   Sticky Frosted Header (68px)
+   ========================================================================== */
+.header-glass {
+  height: 68px;
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--color-border);
+  transition: box-shadow 0.2s ease;
+}
+
+.header-glass.scrolled {
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+}
+
+.nav-link {
+  position: relative;
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+  transition: color 0.16s ease;
+  padding: 8px 11px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.nav-link:hover {
+  color: #0F172A;
+}
+
+.nav-link.active {
+  color: #059669;
+  font-weight: 700;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 11px;
+  right: 11px;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: transparent;
+  transition: background-color 0.2s ease;
+}
+
+.nav-link.active::after {
+  background-color: #059669;
+}
+
+/* ==========================================================================
+   Seamless Curved SVG Dividers (Zero 1px Hairline Seam)
+   ========================================================================== */
+.curve-divider {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+  pointer-events: none;
+}
+
+.curve-divider svg {
+  display: block;
+  width: 100%;
+  height: 48px;
+}
+
+@media (min-width: 768px) {
+  .curve-divider svg {
+    height: 60px;
+  }
+}
+
+/* ==========================================================================
+   Section 1 — Bright High-Energy Editorial Hero
+   ========================================================================== */
+.bright-hero {
+  background: linear-gradient(180deg, #ECFDF5 0%, #FFFFFF 100%);
+  position: relative;
+}
+
+.ambient-mint-glow {
+  position: absolute;
+  width: 460px;
+  height: 460px;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.14) 0%, rgba(5, 150, 105, 0.05) 50%, transparent 72%);
+  filter: blur(44px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: 170px 170px;
+  gap: 14px;
+}
+
+@media (min-width: 640px) {
+  .hero-bento-grid {
+    grid-template-rows: 196px 196px;
+    gap: 16px;
+  }
+}
+
+.hero-bento-card {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 14px 32px -8px rgba(15, 23, 42, 0.14);
+  cursor: pointer;
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+  will-change: transform;
+}
+
+.hero-bento-card:hover {
+  transform: translateY(-4px) translateZ(0);
+  border-color: rgba(5, 150, 105, 0.45);
+  box-shadow: 0 22px 42px -10px rgba(5, 150, 105, 0.22);
+}
+
+.hero-bento-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.hero-bento-card:hover img {
+  transform: scale(1.05);
+}
+
+.hero-bento-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.86) 0%, rgba(15, 23, 42, 0.15) 55%, transparent 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 14px;
+  color: #FFFFFF;
+}
+
+/* ==========================================================================
+   Section 2 — Market Coverage Strip
+   ========================================================================== */
+.market-pill-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 14px 16px;
+  transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.18s ease, box-shadow 0.18s ease;
+  cursor: pointer;
+}
+
+.market-pill-card:hover {
+  transform: translateY(-3px);
+  border-color: #059669;
+  box-shadow: 0 10px 24px -8px rgba(5, 150, 105, 0.18);
+}
+
+.market-pill-card.active {
+  background-color: #ECFDF5;
+  border-color: #059669;
+}
+
+/* ==========================================================================
+   Button Gloss Sheen & 150ms Lift
+   ========================================================================== */
+.btn-emerald-sheen {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-emerald-sheen:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px -5px rgba(5, 150, 105, 0.4);
+}
+
+.btn-emerald-sheen::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 40%;
+  height: 200%;
+  background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.28) 50%, rgba(255,255,255,0) 100%);
+  transform: rotate(25deg);
+  pointer-events: none;
+  transition: left 0.55s ease;
+}
+
+.btn-emerald-sheen:hover::after {
+  left: 130%;
+}
+
+/* ==========================================================================
+   Section 3 — Filter Pills & Business Cards (0ms Hover Delay)
+   ========================================================================== */
+.filter-tab-pill {
+  padding: 7px 14px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  cursor: pointer;
+  border: 1px solid var(--color-border);
+  background-color: #FFFFFF;
+  color: #475569;
+  white-space: nowrap;
+}
+
+.filter-tab-pill:hover {
+  border-color: #059669;
+  color: #0F172A;
+}
+
+.filter-tab-pill.active {
+  background-color: #059669;
+  border-color: #059669;
+  color: #FFFFFF;
+  box-shadow: 0 2px 10px rgba(5, 150, 105, 0.25);
+}
+
+#shops-grid {
+  transition: opacity 0.18s cubic-bezier(0.2, 0.8, 0.2, 1),
+              transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: opacity, transform;
+}
+
+#shops-grid.grid-fading-out {
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+}
+
+#shops-grid.grid-fading-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.business-card {
+  position: relative;
+  border-radius: 20px;
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1),
+              box-shadow 0.18s cubic-bezier(0.2, 0.8, 0.2, 1),
+              border-color 0.18s ease;
+  transition-delay: 0s !important;
+  will-change: transform;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.business-card:hover {
+  transform: translateY(-6px) translateZ(0);
+  border-color: rgba(5, 150, 105, 0.55);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.business-card img {
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+}
+
+.business-card:hover img {
+  transform: scale(1.05) translateZ(0);
+}
+
+.btn-bookmark {
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-bookmark:hover {
+  background-color: #FFFFFF;
+  transform: scale(1.08);
+}
+
+.btn-bookmark.is-saved {
+  background-color: #FEE2E2;
+  border-color: #FECACA;
+  color: #DC2626;
+}
+
+/* Pulsing Live Dot */
+@keyframes livePulseDot {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
+  70% { transform: scale(1.05); box-shadow: 0 0 0 5px rgba(16, 185, 129, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+.pulse-emerald-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background-color: #10B981;
+  animation: livePulseDot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  flex-shrink: 0;
+}
+
+.status-open {
+  background-color: #ECFDF5;
+  color: #059669;
+  border: 1px solid #A7F3D0;
+}
+
+.status-closing-soon {
+  background-color: #FEF3C7;
+  color: #B45309;
+  border: 1px solid #FDE68A;
+}
+
+.status-closed {
+  background-color: #F1F5F9;
+  color: #475569;
+  border: 1px solid #E2E8F0;
+}
+
+/* ==========================================================================
+   Section 4 — Sir Mudassir Dark Slate Leadership Card (#0F172A)
+   ========================================================================== */
+.mentorship-card {
+  background-color: #0F172A;
+  border-radius: 24px;
+  padding: 32px;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.22);
+  position: relative;
+  overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .mentorship-card {
+    padding: 36px;
+  }
+}
+
+.mentorship-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #059669 0%, #10B981 50%, #34D399 100%);
+}
+
+/* ==========================================================================
+   Section 5 — FAQ Accordion
+   ========================================================================== */
+.faq-item {
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background-color: #FFFFFF;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.faq-item:hover {
+  border-color: #CBD5E1;
+}
+
+.faq-item.open {
+  border-color: #059669;
+  box-shadow: 0 4px 16px rgba(5, 150, 105, 0.08);
+}
+
+.faq-header {
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.faq-chevron {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.faq-item.open .faq-chevron {
+  transform: rotate(180deg);
+  color: #059669;
+}
+
+.faq-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+  opacity: 0;
+}
+
+.faq-item.open .faq-content {
+  max-height: 240px;
+  opacity: 1;
+}
+
+.faq-body {
+  padding: 0 20px 18px;
+  font-size: 13px;
+  color: #475569;
+  line-height: 1.65;
+}
+
+/* ==========================================================================
+   Drawers, Modals & Floating Compare Bar
+   ========================================================================== */
+.slide-drawer {
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.slide-drawer.closed {
+  transform: translateX(100%);
+  pointer-events: none;
+}
+.slide-drawer.open {
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+.drawer-backdrop, .modal-overlay {
+  transition: opacity 0.22s ease;
+}
+.drawer-backdrop.closed, .modal-overlay.closed {
+  opacity: 0;
+  pointer-events: none;
+}
+.drawer-backdrop.open, .modal-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.compare-bar {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+}
+.compare-bar.hidden-bar {
+  transform: translate(-50%, 120%);
+  opacity: 0;
+  pointer-events: none;
+}
+.compare-bar.visible-bar {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ==========================================================================
+   Top Scroll Progress Bar (3px #059669)
+   ========================================================================== */
+#scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, #059669 0%, #10B981 100%);
+  z-index: 100;
+  pointer-events: none;
+  transition: width 0.08s linear;
+}
+
+/* ==========================================================================
+   Floating Back-to-Top Button (46px x 46px)
+   ========================================================================== */
+#back-to-top-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 46px;
+  height: 46px;
+  border-radius: 9999px;
+  background-color: #0F172A;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.35);
+  z-index: 90;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(16px);
+  transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.18s ease, bottom 0.22s ease;
+}
+
+#back-to-top-btn.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+#back-to-top-btn.shifted-up {
+  bottom: 84px;
+}
+
+#back-to-top-btn:hover {
+  background-color: #059669;
+  transform: translateY(-3px);
+}
+
+/* ==========================================================================
+   Integrated Tick-Mark Product Cards (Drawer & Products Page)
+   ========================================================================== */
+.product-select-card {
+  border: 1px solid #E2E8F0;
+  background-color: #FFFFFF;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  user-select: none;
+}
+
+.product-select-card:hover {
+  border-color: #10B981;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -8px rgba(5, 150, 105, 0.16);
+}
+
+.product-select-card.selected {
+  background-color: #ECFDF5;
+  border-color: #059669;
+  box-shadow: 0 4px 14px -4px rgba(5, 150, 105, 0.2);
+}
+
+.tick-circle {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  border: 1.5px solid #CBD5E1;
+  background-color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: transparent;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.product-select-card.selected .tick-circle {
+  background-color: #059669;
+  border-color: #059669;
+  color: #FFFFFF;
+  transform: scale(1.05);
+}

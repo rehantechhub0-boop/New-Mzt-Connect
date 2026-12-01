@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products &amp; Services Catalog — MZG Connect Muzaffargarh</title>
+  <meta name="description" content="Browse 110+ verified local products and services across 10 physically inspected shops in Muzaffargarh. Select items and inquire directly on WhatsApp.">
+
+  <link rel="icon" type="image/png" href="images/logo.webp">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              emerald: '#059669',
+              'emerald-bright': '#10B981',
+              'emerald-hover': '#047857',
+              mint: '#ECFDF5',
+              canvas: '#F3F7F5',
+              surface: '#FFFFFF',
+              slate: '#0F172A',
+              muted: '#475569',
+              border: '#E2E8F0'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/style.css?v=19">
+</head>
+<body class="bg-[#F3F7F5] text-[#0F172A] antialiased min-h-screen flex flex-col selection:bg-[#ECFDF5] selection:text-[#059669]">
+
+  <!-- Top Scroll Progress Bar -->
+  <div id="scroll-progress-bar"></div>
+
+  <!-- =======================================================================
+       HEADER (68px Height, Matching index.html)
+       ======================================================================= -->
+  <header id="main-header" class="header-glass sticky top-0 z-40 w-full flex items-center px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto w-full flex items-center justify-between">
+      
+      <a href="index.html" class="flex items-center gap-3 group cursor-pointer">
+        <div class="w-10 h-10 rounded-xl bg-[#059669] flex items-center justify-center text-white shadow-sm group-hover:bg-[#047857] transition-colors">
+          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <div class="flex items-center gap-1.5">
+            <span class="font-extrabold text-base tracking-tight text-[#0F172A]">MZG Connect</span>
+            <span class="pulse-emerald-dot" title="Live System"></span>
+          </div>
+          <span class="text-[10px] font-bold text-[#059669] tracking-wider uppercase">Muzaffargarh &bull; Catalog</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-1">
+        <a href="index.html#home" class="nav-link">Home</a>
+        <a href="index.html#shops" class="nav-link">Shops</a>
+        <a href="products.html" class="nav-link active">Products</a>
+        <a href="index.html#mission" class="nav-link">About &amp; Mentor</a>
+        <a href="index.html#faq" class="nav-link">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a href="index.html#shops" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#E2E8F0] bg-white text-xs font-semibold text-[#0F172A] hover:bg-[#F3F7F5] transition-all">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5 text-[#059669]"></i>
+          <span>All Shops</span>
+        </a>
+
+        <a href="index.html#list-business" class="btn-emerald-sheen flex items-center gap-1.5 bg-[#059669] hover:bg-[#047857] text-white px-4 py-2 rounded-xl text-xs font-bold shadow-sm cursor-pointer">
+          <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+          <span>Add Shop</span>
+        </a>
+
+        <button id="mobile-menu-toggle-btn" class="lg:hidden p-2 rounded-xl border border-[#E2E8F0] bg-white text-[#0F172A] hover:bg-[#F3F7F5]">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Mobile Menu Sheet -->
+  <div id="mobile-menu-sheet" class="hidden lg:hidden fixed inset-x-0 top-[68px] z-30 bg-white border-b border-[#E2E8F0] p-4 shadow-xl space-y-1.5">
+    <a href="index.html#home" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-[#0F172A] hover:bg-[#F3F7F5]">Home</a>
+    <a href="index.html#shops" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-[#0F172A] hover:bg-[#F3F7F5]">All 10 Verified Shops</a>
+    <a href="products.html" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-[#059669] bg-[#ECFDF5]">Products Catalog</a>
+    <a href="index.html#mission" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-[#0F172A] hover:bg-[#F3F7F5]">About &amp; Mentor</a>
+    <a href="index.html#faq" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-[#0F172A] hover:bg-[#F3F7F5]">FAQ</a>
+  </div>
+
+  <!-- =======================================================================
+       BRIGHT EMERALD CATALOG HEADER + CURVED TRANSITION
+       ======================================================================= -->
+  <section class="bright-hero relative overflow-hidden pt-10 sm:pt-14 pb-0">
+    <div class="ambient-mint-glow -top-24 -right-24"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 sm:pb-12 relative z-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="space-y-2">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#A7F3D0] text-xs font-bold text-[#059669] shadow-sm">
+            <span class="pulse-emerald-dot"></span>
+            <span id="catalog-eyebrow">Muzaffargarh &bull; Verified Store Catalog</span>
+          </div>
+          <h1 id="catalog-heading" class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0F172A] tracking-tight">
+            All Verified Products &amp; Services
+          </h1>
+          <p id="catalog-subtitle" class="text-xs sm:text-sm text-[#475569] max-w-2xl">
+            Click any product card to tick it, then send your selected items directly to the shopkeeper on WhatsApp.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <span id="catalog-count-badge" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-[#E2E8F0] text-xs font-semibold text-[#0F172A] shadow-sm">
+            Loading items...
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Seamless Curved SVG Divider -> #F3F7F5 -->
+    <div class="curve-divider" style="transform: translateY(1px);">
+      <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,14 Q720,66 1440,14 L1440,60 L0,60 Z" fill="#F3F7F5"></path>
+      </svg>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       MAIN CATALOG FILTER BAR & 3-4 COLUMN PRODUCT GRID
+       ======================================================================= -->
+  <main class="flex-1 bg-[#F3F7F5] pt-6 pb-0">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 space-y-6">
+      
+      <!-- Filter & Sort Bar (Zero Emojis) -->
+      <div class="bg-white p-3.5 rounded-2xl border border-[#E2E8F0] shadow-sm space-y-3">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+            <button class="filter-tab-pill active" data-filter-group="all">All Categories</button>
+            <button class="filter-tab-pill" data-filter-group="food">Food &amp; Bakery</button>
+            <button class="filter-tab-pill" data-filter-group="fashion">Fashion &amp; Tailor</button>
+            <button class="filter-tab-pill" data-filter-group="beauty">Beauty &amp; Gifts</button>
+            <button class="filter-tab-pill" data-filter-group="services">Services</button>
+          </div>
+
+          <div class="relative flex items-center w-full lg:w-64">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-[#475569] absolute left-3 pointer-events-none"></i>
+            <input
+              id="catalog-search-input"
+              type="text"
+              placeholder="Search cake, purse, pizza..."
+              class="pl-8 pr-3 py-2 text-xs text-[#0F172A] bg-[#F3F7F5] border border-[#E2E8F0] rounded-xl focus:bg-white focus:border-[#059669] outline-none transition-all w-full placeholder:text-[#94A3B8]"
+            >
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2.5 pt-2.5 border-t border-[#E2E8F0]">
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="catalog-shop-select" class="px-3 py-1.5 text-xs font-semibold text-[#0F172A] bg-[#F3F7F5] border border-[#E2E8F0] rounded-xl focus:border-[#059669] outline-none cursor-pointer">
+              <option value="all">Shop: All 10 Verified Shops</option>
+            </select>
+
+            <select id="catalog-sort-select" class="px-3 py-1.5 text-xs font-semibold text-[#0F172A] bg-[#F3F7F5] border border-[#E2E8F0] rounded-xl focus:border-[#059669] outline-none cursor-pointer">
+              <option value="default">Sort: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+          </div>
+
+          <button id="catalog-reset-btn" class="text-xs font-semibold text-[#059669] hover:underline cursor-pointer">
+            Reset Filters
+          </button>
+        </div>
+      </div>
+
+      <!-- 3-4 Column Product Grid -->
+      <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+        <!-- Populated via js/products.js -->
+      </div>
+
+    </div>
+
+    <!-- Seamless Curved SVG Divider -> Dark Slate Footer (#0F172A) -->
+    <div class="curve-divider" style="transform: translateY(1px);">
+      <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,14 Q720,66 1440,14 L1440,60 L0,60 Z" fill="#0F172A"></path>
+      </svg>
+    </div>
+  </main>
+
+  <!-- =======================================================================
+       CURVED DARK SLATE FOOTER (#0F172A)
+       ======================================================================= -->
+  <footer class="bg-[#0F172A] text-slate-400 pt-12 pb-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto space-y-10">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12">
+        <div class="md:col-span-5 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-[#059669] flex items-center justify-center text-white">
+              <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+              </svg>
+            </div>
+            <span class="font-extrabold text-base tracking-tight text-white">MZG Connect</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-sm">
+            Muzaffargarh’s independent, physically verified business directory. Direct WhatsApp commerce, live store timings, and zero middleman markups.
+          </p>
+        </div>
+
+        <div class="md:col-span-3 space-y-3">
+          <div class="text-xs font-bold uppercase tracking-wider text-white">Quick Links</div>
+          <ul class="space-y-2 text-xs">
+            <li><a href="index.html#home" class="hover:text-white transition-colors">Home</a></li>
+            <li><a href="index.html#shops" class="hover:text-white transition-colors">All 10 Verified Shops</a></li>
+            <li><a href="products.html" class="hover:text-white transition-colors text-[#10B981]">Products Catalog</a></li>
+            <li><a href="index.html#mission" class="hover:text-white transition-colors">About &amp; Mentor</a></li>
+            <li><a href="index.html#faq" class="hover:text-white transition-colors">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4 space-y-3">
+          <div class="text-xs font-bold uppercase tracking-wider text-white">Markets &amp; Admin Desk</div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Qinwan Chowk &bull; Hassan Plaza &bull; Main Bazar &bull; Alipur Road &bull; Model Bazar &bull; Water Plant
+          </p>
+          <a href="https://wa.me/923427883728" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-xs text-white hover:text-[#10B981] transition-colors">
+            <i data-lucide="message-circle" class="w-3.5 h-3.5 text-[#10B981]"></i>
+            <span>Admin WhatsApp: +92 342 7883728</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <div class="flex flex-col sm:flex-row items-center gap-2 text-center sm:text-left">
+          <span>&copy; 2026 MZG Connect.</span>
+          <span class="hidden sm:inline">&bull;</span>
+          <span class="text-[#10B981] font-medium">A Digital Muzaffargarh Initiative &bull; Developed under the guidance of Sir Mudassir Altaf</span>
+        </div>
+        <div class="flex items-center gap-4 text-[11px]">
+          <span>0% Commission</span>
+          <span>&bull;</span>
+          <a href="#" class="hover:text-white transition-colors">Back to Top &uarr;</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =======================================================================
+       STICKY MULTI-ITEM WHATSAPP INQUIRY BAR
+       ======================================================================= -->
+  <div id="catalog-inquiry-bar" class="compare-bar hidden-bar fixed bottom-5 left-1/2 z-40 bg-[#0F172A] text-white px-4 py-3 rounded-2xl shadow-2xl border border-white/15 flex items-center gap-3 sm:gap-5 max-w-[92vw]">
+    <div class="flex items-center gap-2 text-xs font-bold">
+      <span class="w-2 h-2 rounded-full bg-[#10B981]"></span>
+      <span id="catalog-bar-text">0 Items Selected</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <button id="catalog-send-wa-btn" class="bg-[#059669] hover:bg-[#047857] text-white px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer flex items-center gap-1.5">
+        <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+        <span>Send Inquiry on WhatsApp</span>
+      </button>
+      <button id="catalog-clear-btn" class="text-xs text-slate-300 hover:text-white px-2 py-1.5 cursor-pointer">
+        Clear
+      </button>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       SHOP-GROUPED WHATSAPP MODAL (When items span multiple shops)
+       ======================================================================= -->
+  <div id="catalog-wa-modal" class="modal-overlay closed fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[85vh] flex flex-col overflow-hidden shadow-2xl border border-[#E2E8F0]">
+      <div class="p-4 sm:p-5 border-b border-[#E2E8F0] flex items-center justify-between bg-[#F3F7F5]">
+        <div class="flex items-center gap-2">
+          <i data-lucide="message-circle" class="w-4 h-4 text-[#059669]"></i>
+          <h3 class="text-sm sm:text-base font-extrabold text-[#0F172A]">Send WhatsApp Inquiry by Shop</h3>
+        </div>
+        <button id="close-wa-modal-btn" class="p-2 rounded-xl text-[#475569] hover:text-[#0F172A] hover:bg-white cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="catalog-wa-modal-body" class="p-4 sm:p-5 overflow-y-auto space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- Floating Back-to-Top Button -->
+  <button id="back-to-top-btn" aria-label="Back to Top" title="Back to Top">
+    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <script src="js/data.js?v=19"></script>
+  <script src="js/products.js?v=19"></script>
+</body>
+</html>

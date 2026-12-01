@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MZG Connect — Verified Local Businesses in Muzaffargarh</title>
+  <meta name="description" content="Ultra-fast, physically verified local business directory for Muzaffargarh starting around Qinwan Chowk. Real shop timings, interactive WhatsApp inquiry builder, and zero middleman.">
+
+  <link rel="icon" type="image/png" href="images/logo.webp">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              emerald: '#059669',
+              'emerald-bright': '#10B981',
+              'emerald-hover': '#047857',
+              mint: '#ECFDF5',
+              canvas: '#F3F7F5',
+              surface: '#FFFFFF',
+              slate: '#0F172A',
+              muted: '#475569',
+              border: '#E2E8F0'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/style.css?v=18">
+</head>
+<body class="bg-white text-[#0F172A] antialiased min-h-screen flex flex-col selection:bg-[#ECFDF5] selection:text-[#059669]">
+
+  <!-- Top Scroll Progress Bar (3px #059669) -->
+  <div id="scroll-progress-bar"></div>
+
+  <!-- =======================================================================
+       HEADER (68px Height, Frosted Glass, Bright Emerald & Crisp Slate)
+       ======================================================================= -->
+  <header id="main-header" class="header-glass sticky top-0 z-40 w-full flex items-center px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto w-full flex items-center justify-between">
+      
+      <a href="#home" class="flex items-center gap-3 group cursor-pointer">
+        <div class="w-10 h-10 rounded-xl bg-[#059669] flex items-center justify-center text-white shadow-sm group-hover:bg-[#047857] transition-colors">
+          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <div class="flex items-center gap-1.5">
+            <span class="font-extrabold text-base tracking-tight text-[#0F172A]">MZG Connect</span>
+            <span class="pulse-emerald-dot" title="Live System"></span>
+          </div>
+          <span class="text-[10px] font-bold text-[#059669] tracking-wider uppercase">Muzaffargarh &bull; Verified</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-1">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#shops" class="nav-link">Shops</a>
+        <a href="products.html" class="nav-link">Products</a>
+        <a href="#mission" class="nav-link">About &amp; Mentor</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="open-saved-drawer-btn" class="flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#E2E8F0] bg-white text-xs font-semibold text-[#0F172A] hover:bg-[#F3F7F5] transition-all cursor-pointer" title="View Saved Businesses">
+          <i data-lucide="bookmark" class="w-4 h-4 text-[#059669]"></i>
+          <span class="hidden sm:inline">Saved</span>
+          <span id="saved-badge-count" class="bg-[#ECFDF5] text-[#059669] px-1.5 py-0.2 rounded-full text-[11px] font-bold">0</span>
+        </button>
+
+        <a href="#list-business" id="header-add-shop-btn" class="btn-emerald-sheen flex items-center gap-1.5 bg-[#059669] hover:bg-[#047857] text-white px-4 py-2 rounded-xl text-xs font-bold shadow-sm cursor-pointer">
+          <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+          <span>Add Shop</span>
+        </a>
+
+        <button id="mobile-menu-toggle-btn" class="lg:hidden p-2 rounded-xl border border-[#E2E8F0] bg-white text-[#0F172A] hover:bg-[#F3F7F5]">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Mobile Menu Sheet -->
+  <div id="mobile-menu-sheet" class="hidden lg:hidden fixed inset-x-0 top-[68px] z-30 bg-white border-b border-[#E2E8F0] p-4 shadow-xl space-y-1.5">
+    <a href="#home" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-[#0F172A] hover:bg-[#F3F7F5]">Home</a>
+    <a href="#shops" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-[#0F172A] hover:bg-[#F3F7F5]">All 10 Verified Shops</a>
+    <a href="products.html" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-[#059669] bg-[#ECFDF5] hover:bg-[#D1FAE5]">Products Catalog</a>
+    <a href="#mission" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-[#0F172A] hover:bg-[#F3F7F5]">About &amp; Mentor</a>
+    <a href="#faq" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-[#0F172A] hover:bg-[#F3F7F5]">FAQ</a>
+  </div>
+
+  <!-- =======================================================================
+       MAIN SINGLE-PAGE CONTENT (6 COHESIVE SECTIONS)
+       ======================================================================= -->
+  <main class="flex-1 w-full">
+
+    <!-- =====================================================================
+         SECTION 1: BRIGHT EDITORIAL SPLIT HERO (#ECFDF5 -> #FFFFFF)
+         ===================================================================== -->
+    <section id="home" class="bright-hero relative overflow-hidden pt-12 sm:pt-16 lg:pt-20 pb-0">
+      <div class="ambient-mint-glow -top-24 -right-24"></div>
+      <div class="ambient-mint-glow -bottom-16 -left-24 opacity-70"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14 sm:pb-20 z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          
+          <!-- LEFT COLUMN -->
+          <div class="lg:col-span-6 space-y-6 text-left reveal-wrap active">
+            
+            <!-- Live Pill -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#A7F3D0] text-xs font-bold text-[#059669] shadow-sm">
+              <span class="pulse-emerald-dot"></span>
+              <span>Muzaffargarh &bull; 10 Physically Verified Shops</span>
+            </div>
+
+            <!-- Bold Deep Slate H1 with Fresh Emerald Accent (NO Squiggly Underline) -->
+            <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-[48px] font-extrabold text-[#0F172A] leading-[1.13] tracking-[-0.03em]">
+              Muzaffargarh’s Trusted Local Shops, <span class="text-[#059669]">Verified in Person.</span>
+            </h1>
+
+            <!-- Crisp Value Proposition -->
+            <p class="text-sm sm:text-base md:text-[17px] text-[#475569] max-w-xl font-normal leading-relaxed">
+              Direct WhatsApp ordering, live PKT shop timings, and authentic local prices from physically visited storefronts around Qinwan Chowk — zero middleman, zero extra fees.
+            </p>
+
+            <!-- 2 Action Buttons -->
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="#shops" class="btn-emerald-sheen inline-flex items-center justify-center gap-2 bg-[#059669] hover:bg-[#047857] text-white px-6 py-3.5 rounded-xl text-sm font-bold shadow-md cursor-pointer">
+                <span>Explore Verified Shops</span>
+                <i data-lucide="arrow-down" class="w-4 h-4"></i>
+              </a>
+              <a href="#list-business" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-[#ECFDF5] text-[#0F172A] border border-[#E2E8F0] hover:border-[#059669] px-6 py-3.5 rounded-xl text-sm font-bold transition-all cursor-pointer">
+                <span>List Your Shop</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-[#059669]"></i>
+              </a>
+            </div>
+
+            <!-- 3 Live Animated Counters -->
+            <div class="grid grid-cols-3 gap-4 pt-5 border-t border-[#E2E8F0]">
+              <div>
+                <div class="text-2xl sm:text-3xl font-extrabold text-[#0F172A] stat-counter" data-target="10" data-suffix="+">10+</div>
+                <div class="text-xs font-semibold text-[#475569]">Shops Verified</div>
+              </div>
+              <div class="border-l border-[#E2E8F0] pl-4">
+                <div class="text-2xl sm:text-3xl font-extrabold text-[#0F172A] stat-counter" data-target="6" data-suffix="">6</div>
+                <div class="text-xs font-semibold text-[#475569]">Local Markets</div>
+              </div>
+              <div class="border-l border-[#E2E8F0] pl-4">
+                <div class="text-2xl sm:text-3xl font-extrabold text-[#059669] stat-counter" data-target="0" data-suffix="%">0%</div>
+                <div class="text-xs font-semibold text-[#475569]">Commission</div>
+              </div>
+            </div>
+
+            <!-- Subtle Hero Endorsement Pill with Sir Mudassir Altaf's Avatar -->
+            <div class="pt-1">
+              <a href="#mission" class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-white/90 hover:bg-[#ECFDF5] border border-[#E2E8F0] hover:border-[#059669] text-xs text-[#475569] hover:text-[#0F172A] shadow-sm transition-all cursor-pointer">
+                <img src="images/sir-mudassir.jpg" alt="Sir Mudassir Altaf" class="w-7 h-7 rounded-full object-cover object-top border border-[#10B981]">
+                <span>Guided by <strong class="text-[#0F172A]">Sir Mudassir Altaf</strong> &bull; Digital Muzaffargarh Initiative</span>
+              </a>
+            </div>
+
+          </div>
+
+          <!-- RIGHT COLUMN: Clean 2x2 Editorial Photo Collage (NO Floating Stickers) -->
+          <div class="lg:col-span-6 relative reveal-wrap delay-1">
+            <div class="hero-bento-grid">
+              
+              <div class="hero-bento-card group" onclick="window.mzgApp?.openShop(1)">
+                <img src="images/aliza-cake.webp" alt="Aliza Cake - Qinwan Chowk Muzaffargarh" loading="lazy">
+                <div class="hero-bento-overlay">
+                  <span class="text-[10px] font-bold text-[#34D399] uppercase tracking-wider">Home Bakery &bull; 37 Items</span>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-sm font-bold text-white">Aliza Cake</span>
+                    <span class="text-[11px] font-semibold text-white/90 opacity-0 group-hover:opacity-100 transition-opacity">Open &rarr;</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="hero-bento-card group" onclick="window.mzgApp?.openShop(2)">
+                <img src="images/she-jewelers.webp" alt="She Jewelers - Muzaffargarh" loading="lazy">
+                <div class="hero-bento-overlay">
+                  <span class="text-[10px] font-bold text-[#34D399] uppercase tracking-wider">Boutique &bull; 11 Items</span>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-sm font-bold text-white">She Jewelers</span>
+                    <span class="text-[11px] font-semibold text-white/90 opacity-0 group-hover:opacity-100 transition-opacity">Open &rarr;</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="hero-bento-card group" onclick="window.mzgApp?.openShop(4)">
+                <img src="images/flavor-bazar.webp" alt="Flavor Bazar Pizza Shop - Muzaffargarh" loading="lazy">
+                <div class="hero-bento-overlay">
+                  <span class="text-[10px] font-bold text-[#34D399] uppercase tracking-wider">Fast Food &bull; 10 Items</span>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-sm font-bold text-white">Flavor Bazar Pizza</span>
+                    <span class="text-[11px] font-semibold text-white/90 opacity-0 group-hover:opacity-100 transition-opacity">Open &rarr;</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="hero-bento-card group" onclick="window.mzgApp?.openShop(3)">
+                <img src="images/mohsin-lace.webp" alt="Mohsin Lace Center - Muzaffargarh" loading="lazy">
+                <div class="hero-bento-overlay">
+                  <span class="text-[10px] font-bold text-[#34D399] uppercase tracking-wider">Tailor &amp; Fabrics &bull; 6 Items</span>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-sm font-bold text-white">Mohsin Lace Center</span>
+                    <span class="text-[11px] font-semibold text-white/90 opacity-0 group-hover:opacity-100 transition-opacity">Open &rarr;</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Seamless Curved SVG Divider: Hero (#FFFFFF) -> Market Coverage & Directory (#F3F7F5) -->
+      <div class="curve-divider" style="transform: translateY(1px);">
+        <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0,14 Q720,66 1440,14 L1440,60 L0,60 Z" fill="#F3F7F5"></path>
+        </svg>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 2 & 3: MARKET COVERAGE STRIP + 10-BUSINESS DIRECTORY (#F3F7F5)
+         ===================================================================== -->
+    <div class="bg-[#F3F7F5] pb-0">
+      
+      <!-- SECTION 2: Interactive Muzaffargarh Market Coverage Strip -->
+      <section id="markets" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5 reveal-wrap">
+          <div>
+            <span class="text-[11px] font-bold text-[#059669] uppercase tracking-wider">City Market Coverage</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-[#0F172A] tracking-tight">Browse by Muzaffargarh Market</h2>
+          </div>
+          <p class="text-xs text-[#475569]">Click any market to filter shops &amp; check walking distance from Qinwan Chowk</p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 reveal-wrap delay-1">
+          <button class="market-pill-card text-left" data-market="Qinwan Chowk">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-extrabold text-[#0F172A]">Qinwan Chowk</span>
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#059669]"></i>
+            </div>
+            <div class="text-[11px] font-semibold text-[#059669]">2 Shops</div>
+            <div class="text-[10px] text-[#475569]">0m Central Core</div>
+          </button>
+
+          <button class="market-pill-card text-left" data-market="Hassan Plaza">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-extrabold text-[#0F172A]">Hassan Plaza</span>
+              <i data-lucide="building-2" class="w-3.5 h-3.5 text-[#059669]"></i>
+            </div>
+            <div class="text-[11px] font-semibold text-[#059669]">3 Shops</div>
+            <div class="text-[10px] text-[#475569]">250m Walk</div>
+          </button>
+
+          <button class="market-pill-card text-left" data-market="Main Bazar">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-extrabold text-[#0F172A]">Main Bazar</span>
+              <i data-lucide="shopping-bag" class="w-3.5 h-3.5 text-[#059669]"></i>
+            </div>
+            <div class="text-[11px] font-semibold text-[#059669]">2 Shops</div>
+            <div class="text-[10px] text-[#475569]">280m – 450m</div>
+          </button>
+
+          <button class="market-pill-card text-left" data-market="Alipur Road">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-extrabold text-[#0F172A]">Alipur Road</span>
+              <i data-lucide="navigation" class="w-3.5 h-3.5 text-[#059669]"></i>
+            </div>
+            <div class="text-[11px] font-semibold text-[#059669]">1 Shop</div>
+            <div class="text-[10px] text-[#475569]">600m South</div>
+          </button>
+
+          <button class="market-pill-card text-left" data-market="Model Bazar">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-extrabold text-[#0F172A]">Model Bazar</span>
+              <i data-lucide="store" class="w-3.5 h-3.5 text-[#059669]"></i>
+            </div>
+            <div class="text-[11px] font-semibold text-[#059669]">1 Shop</div>
+            <div class="text-[10px] text-[#475569]">500m Radius</div>
+          </button>
+
+          <button class="market-pill-card text-left" data-market="Water Plant">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-extrabold text-[#0F172A]">Water Plant</span>
+              <i data-lucide="droplet" class="w-3.5 h-3.5 text-[#059669]"></i>
+            </div>
+            <div class="text-[11px] font-semibold text-[#059669]">1 Shop</div>
+            <div class="text-[10px] text-[#475569]">400m Walk</div>
+          </button>
+        </div>
+      </section>
+
+      <!-- SECTION 3: COMPLETE 10-BUSINESS DIRECTORY (#shops) -->
+      <section id="shops" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-16 sm:pb-20 space-y-6">
+        
+        <!-- Header & Live PKT Clock -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 reveal-wrap">
+          <div class="space-y-1">
+            <div class="inline-flex items-center gap-1.5 text-xs font-bold text-[#059669] uppercase tracking-wider">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+              <span>Physically Verified Directory</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0F172A] tracking-tight">
+              All 10 Verified Muzaffargarh Businesses
+            </h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <span id="pkt-live-clock" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#E2E8F0] text-xs font-semibold text-[#0F172A] shadow-sm">
+              <span class="pulse-emerald-dot"></span>
+              <span>PKT Live</span>
+            </span>
+            <span id="shops-count-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#E2E8F0] text-xs font-semibold text-[#475569] shadow-sm">
+              10 Verified Shops
+            </span>
+          </div>
+        </div>
+
+        <!-- Recently Viewed Strip (Auto-hidden until user views a shop) -->
+        <div id="recently-viewed-bar" class="hidden bg-white rounded-2xl border border-[#E2E8F0] p-3 flex flex-wrap items-center gap-2.5 shadow-sm">
+          <span class="text-[11px] font-bold text-[#475569] uppercase tracking-wider flex items-center gap-1.5 shrink-0">
+            <i data-lucide="history" class="w-3.5 h-3.5 text-[#059669]"></i>
+            <span>Recently Viewed:</span>
+          </span>
+          <div id="recently-viewed-list" class="flex flex-wrap items-center gap-2"></div>
+        </div>
+
+        <!-- Multi-Dimensional Smart Filter & Sort Bar (ZERO Emojis) -->
+        <div class="bg-white p-3.5 rounded-2xl border border-[#E2E8F0] shadow-sm space-y-3 reveal-wrap delay-1">
+          
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <!-- Clean Text-Only Category Tabs -->
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+              <button class="filter-tab-pill active" data-filter-group="all">All (10)</button>
+              <button class="filter-tab-pill" data-filter-group="food">Food &amp; Bakery (2)</button>
+              <button class="filter-tab-pill" data-filter-group="fashion">Fashion &amp; Tailor (4)</button>
+              <button class="filter-tab-pill" data-filter-group="beauty">Beauty &amp; Gifts (2)</button>
+              <button class="filter-tab-pill" data-filter-group="services">Services (2)</button>
+            </div>
+
+            <!-- Live Search Input -->
+            <div class="relative flex items-center w-full lg:w-64">
+              <i data-lucide="search" class="w-3.5 h-3.5 text-[#475569] absolute left-3 pointer-events-none"></i>
+              <input
+                id="shops-search-input"
+                type="text"
+                placeholder="Search shop, item, landmark..."
+                class="pl-8 pr-3 py-2 text-xs text-[#0F172A] bg-[#F3F7F5] border border-[#E2E8F0] rounded-xl focus:bg-white focus:border-[#059669] outline-none transition-all w-full placeholder:text-[#94A3B8]"
+              >
+            </div>
+          </div>
+
+          <!-- Second Row: Area Dropdown + Sort Dropdown + Open Now Toggle -->
+          <div class="flex flex-wrap items-center justify-between gap-2.5 pt-2.5 border-t border-[#E2E8F0]">
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="shops-area-select" class="px-3 py-1.5 text-xs font-semibold text-[#0F172A] bg-[#F3F7F5] border border-[#E2E8F0] rounded-xl focus:border-[#059669] outline-none cursor-pointer">
+                <option value="all">Area: All Markets</option>
+                <option value="Qinwan Chowk">Area: Qinwan Chowk</option>
+                <option value="Hassan Plaza">Area: Hassan Plaza</option>
+                <option value="Main Bazar">Area: Main Bazar</option>
+                <option value="Alipur Road">Area: Alipur Road</option>
+                <option value="Model Bazar">Area: Model Bazar</option>
+                <option value="Water Plant">Area: Water Plant</option>
+              </select>
+
+              <select id="shops-sort-select" class="px-3 py-1.5 text-xs font-semibold text-[#0F172A] bg-[#F3F7F5] border border-[#E2E8F0] rounded-xl focus:border-[#059669] outline-none cursor-pointer">
+                <option value="nearest">Sort: Nearest to Qinwan Chowk</option>
+                <option value="rating">Sort: Highest Rated</option>
+                <option value="open-first">Sort: Open Now First</option>
+                <option value="name">Sort: A–Z</option>
+              </select>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button id="filter-open-now-btn" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#E2E8F0] bg-white text-xs font-semibold text-[#475569] hover:border-[#059669] transition-all cursor-pointer">
+                <span class="w-2 h-2 rounded-full bg-gray-300 indicator-dot"></span>
+                <span>Open Now</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- 3-Column Decluttered Cards Grid -->
+        <div id="shops-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7"></div>
+
+      </section>
+
+      <!-- Seamless Curved SVG Divider: Directory (#F3F7F5) -> Mission (#FFFFFF) -->
+      <div class="curve-divider" style="transform: translateY(1px);">
+        <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0,14 Q720,66 1440,14 L1440,60 L0,60 Z" fill="#FFFFFF"></path>
+        </svg>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         SECTION 4: MISSION, CITY ROADMAP & SIR MUDASSIR LEADERSHIP (#mission)
+         ===================================================================== -->
+    <section id="mission" class="bg-white pt-14 sm:pt-20 pb-0">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-24 space-y-16">
+        
+        <!-- Top Row: 2-Column Editorial Split -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+          
+          <!-- Left: About MZG Connect & Why We Built It -->
+          <div class="lg:col-span-6 space-y-6 reveal-wrap">
+            <div class="text-xs font-bold text-[#059669] uppercase tracking-wider">
+              ABOUT MZG CONNECT &bull; DIGITAL MUZAFFARGARH
+            </div>
+
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight leading-[1.18]">
+              Built on Foot for the People of Muzaffargarh
+            </h2>
+
+            <div class="space-y-3 text-xs sm:text-sm text-[#475569] leading-relaxed">
+              <div>
+                <strong class="text-[#0F172A]">Who We Are:</strong> A ground-level Digital Muzaffargarh initiative solving dead phone numbers, inaccurate map pins, and outdated shop timings across Qinwan Chowk and neighboring markets.
+              </div>
+              <div>
+                <strong class="text-[#0F172A]">4-Point Physical Verification Standard:</strong> Every listed shop is visited in person, photographed on-site, confirmed with its real owner, and checked for live PKT operating hours.
+              </div>
+              <div>
+                <strong class="text-[#0F172A]">Why Zero Commission Matters:</strong> Hardworking local shopkeepers keep 100% of their earnings while citizens pay authentic retail prices directly via WhatsApp or Call.
+              </div>
+            </div>
+
+            <!-- Typographic Stat Strip with Thin Hairlines -->
+            <div class="grid grid-cols-3 pt-5 border-t border-[#E2E8F0]">
+              <div class="pr-4">
+                <div class="text-2xl sm:text-3xl font-extrabold text-[#0F172A]">10+</div>
+                <div class="text-xs text-[#475569] font-medium mt-0.5">Verified on Foot</div>
+              </div>
+              <div class="px-4 border-l border-[#E2E8F0]">
+                <div class="text-2xl sm:text-3xl font-extrabold text-[#0F172A]">110+</div>
+                <div class="text-xs text-[#475569] font-medium mt-0.5">Real Catalog Items</div>
+              </div>
+              <div class="pl-4 border-l border-[#E2E8F0]">
+                <div class="text-2xl sm:text-3xl font-extrabold text-[#059669]">0%</div>
+                <div class="text-xs text-[#475569] font-medium mt-0.5">Middleman Fee</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Executive Mentorship Spotlight Card — Sir Mudassir Altaf -->
+          <div class="lg:col-span-6 reveal-wrap delay-1">
+            <div class="mentorship-card text-white space-y-6">
+              
+              <div class="flex items-center gap-4 sm:gap-5">
+                <img
+                  src="images/sir-mudassir.jpg"
+                  alt="Sir Mudassir Altaf - Founder & Mentor Digital Muzaffargarh"
+                  class="w-[84px] h-[84px] rounded-full object-cover object-top border-[3px] border-[#10B981] shadow-lg shrink-0"
+                >
+                <div>
+                  <h3 class="text-2xl font-extrabold text-white tracking-tight leading-snug">
+                    Sir Mudassir Altaf
+                  </h3>
+                  <p class="text-xs sm:text-sm font-semibold text-[#10B981]">
+                    CEO / Founder &amp; Mentor, Digital Muzaffargarh &bull; Teacher &amp; Project Manager
+                  </p>
+                </div>
+              </div>
+
+              <p class="text-sm sm:text-[15px] text-slate-300 leading-relaxed font-normal">
+                “This platform was conceptualized and built under the expert mentorship, guidance, and leadership of Sir Mudassir Altaf — our teacher, project manager, and the driving force behind Digital Muzaffargarh. His vision for transforming local commerce through practical web engineering standards inspired us to step onto the streets of Muzaffargarh, physically verify every business, and deliver a fast, genuine utility for our city.”
+              </p>
+
+              <div class="pt-5 border-t border-white/15 flex flex-wrap items-center justify-between gap-3 text-xs">
+                <span class="font-semibold text-white">Digital Muzaffargarh Initiative</span>
+                <span class="text-[#10B981] font-semibold">Mentored by Sir Mudassir Altaf</span>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Bottom Row: 3-Stage City Expansion Roadmap (Clean Horizontal Bar) -->
+        <div class="pt-10 border-t border-[#E2E8F0] space-y-6 reveal-wrap">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold text-[#059669] uppercase tracking-wider">City Expansion Roadmap</span>
+              <h3 class="text-xl font-extrabold text-[#0F172A]">Scaling Digital Muzaffargarh</h3>
+            </div>
+            <span class="text-xs font-medium text-[#475569]">From Qinwan Chowk to Citywide Coverage</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="p-5 rounded-2xl bg-[#ECFDF5] border border-[#A7F3D0] space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-[#059669] uppercase tracking-wider">Phase 1 &bull; Live Now</span>
+                <span class="pulse-emerald-dot"></span>
+              </div>
+              <h4 class="text-sm font-bold text-[#0F172A]">Qinwan Chowk &amp; Hassan Plaza Core</h4>
+              <p class="text-xs text-[#475569] leading-relaxed">
+                10 physically verified core businesses with real photos, live PKT timings, and interactive WhatsApp ordering.
+              </p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-[#F3F7F5] border border-[#E2E8F0] space-y-2">
+              <div class="text-xs font-extrabold text-[#0F172A] uppercase tracking-wider">Phase 2 &bull; Next</div>
+              <h4 class="text-sm font-bold text-[#0F172A]">50+ Citywide Verified Shops</h4>
+              <p class="text-xs text-[#475569] leading-relaxed">
+                Expanding on-foot verification across Main Bazar, Alipur Road, Railway Road, and Muzaffargarh City hubs.
+              </p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-[#F3F7F5] border border-[#E2E8F0] space-y-2">
+              <div class="text-xs font-extrabold text-[#475569] uppercase tracking-wider">Phase 3 &bull; Future Vision</div>
+              <h4 class="text-sm font-bold text-[#0F172A]">Merchant Portal &amp; Local Offers</h4>
+              <p class="text-xs text-[#475569] leading-relaxed">
+                Dedicated merchant update portal, seasonal local offers, and a complete Digital Muzaffargarh commerce directory.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Seamless Curved SVG Divider: Mission (#FFFFFF) -> List Business & FAQ (#F3F7F5) -->
+      <div class="curve-divider" style="transform: translateY(1px);">
+        <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0,14 Q720,66 1440,14 L1440,60 L0,60 Z" fill="#F3F7F5"></path>
+        </svg>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 5: LIST YOUR BUSINESS FORM + 6-QUESTION FAQ (#F3F7F5)
+         ===================================================================== -->
+    <section class="bg-[#F3F7F5] pt-14 sm:pt-20 pb-0">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-24 space-y-20">
+        
+        <!-- Split 2-Column WhatsApp Submission Form -->
+        <div id="list-business" class="bg-white rounded-3xl border border-[#E2E8F0] shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12 reveal-wrap">
+          
+          <!-- Emerald Info Panel -->
+          <div class="lg:col-span-5 bg-[#059669] p-8 sm:p-10 text-white flex flex-col justify-between relative overflow-hidden">
+            <div class="relative z-10 space-y-6">
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-bold text-white">
+                <span>100% Free Merchant Listing</span>
+              </div>
+
+              <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-tight">
+                List Your Muzaffargarh Business
+              </h3>
+
+              <p class="text-xs sm:text-sm text-[#ECFDF5] leading-relaxed">
+                Join Qinwan Chowk and citywide merchants on MZG Connect. Customers discover your shop and message you directly on WhatsApp.
+              </p>
+
+              <div class="space-y-3 pt-2 text-xs sm:text-sm text-white">
+                <div class="flex items-center gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-[#A7F3D0] shrink-0"></i>
+                  <span>Free In-Person Physical Verification</span>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-[#A7F3D0] shrink-0"></i>
+                  <span>Direct WhatsApp &amp; Phone Inquiries</span>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-[#A7F3D0] shrink-0"></i>
+                  <span>Permanent 0% Commission Guarantee</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="relative z-10 pt-8 mt-6 border-t border-white/20">
+              <p class="text-xs text-[#ECFDF5] mb-1.5">Need help before submitting?</p>
+              <a href="https://wa.me/923427883728?text=Hello%20MZG%20Connect,%20I%20want%20to%20list%20my%20business" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-bold text-white hover:underline">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span>Admin WhatsApp: +92 342 7883728 &rarr;</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- White 6-Field Form -->
+          <div class="lg:col-span-7 p-8 sm:p-10 space-y-6">
+            <div>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-[#0F172A] tracking-tight">
+                Submit Your Shop for Verification
+              </h3>
+              <p class="text-xs sm:text-sm text-[#475569] mt-1">
+                Fill out all 6 fields below. Your submission opens pre-formatted in WhatsApp to our local verification desk.
+              </p>
+            </div>
+
+            <form id="list-shop-form" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-[#0F172A] mb-1">
+                    Shop / Business Name <span class="text-red-500">*</span>
+                  </label>
+                  <input type="text" name="shop_name" id="form-shop-name" required minlength="2" placeholder="e.g. Al-Madina Sweets" class="w-full px-3.5 py-2.5 text-xs sm:text-sm border border-[#E2E8F0] rounded-xl focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15 outline-none transition-all">
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-[#0F172A] mb-1">
+                    Owner / Contact Person <span class="text-red-500">*</span>
+                  </label>
+                  <input type="text" name="owner_name" id="form-owner-name" required minlength="2" placeholder="e.g. Muhammad Asif" class="w-full px-3.5 py-2.5 text-xs sm:text-sm border border-[#E2E8F0] rounded-xl focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15 outline-none transition-all">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-[#0F172A] mb-1">
+                    Category <span class="text-red-500">*</span>
+                  </label>
+                  <select name="category" id="form-category" required class="w-full px-3.5 py-2.5 text-xs sm:text-sm border border-[#E2E8F0] rounded-xl focus:border-[#059669] outline-none transition-all bg-white">
+                    <option value="" disabled selected>Select category...</option>
+                    <option value="Home Bakery & Sweets">Home Bakery &amp; Sweets</option>
+                    <option value="Tailor & Fabric Center">Tailor &amp; Fabric Center</option>
+                    <option value="Boutique & Garments">Boutique &amp; Garments</option>
+                    <option value="Beauty Parlour & Salon">Beauty Parlour &amp; Salon</option>
+                    <option value="Mobile & Electronics">Mobile &amp; Electronics</option>
+                    <option value="Restaurant & Fast Food">Restaurant &amp; Fast Food</option>
+                    <option value="Gift Shop & Steelware">Gift Shop &amp; Steelware</option>
+                    <option value="Education & Book Center">Education &amp; Book Center</option>
+                    <option value="Other Local Business">Other Local Business</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-[#0F172A] mb-1">
+                    WhatsApp Number <span class="text-red-500">*</span>
+                  </label>
+                  <input type="tel" name="whatsapp_number" id="form-whatsapp" required pattern="[0-9+\-\s]{10,16}" placeholder="e.g. 0300 1234567" class="w-full px-3.5 py-2.5 text-xs sm:text-sm border border-[#E2E8F0] rounded-xl focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15 outline-none transition-all">
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-[#0F172A] mb-1">
+                  Exact Landmark / Street in Muzaffargarh <span class="text-red-500">*</span>
+                </label>
+                <input type="text" name="location" id="form-location" required minlength="4" placeholder="e.g. Shop #4, Hassan Plaza, Near Qinwan Chowk" class="w-full px-3.5 py-2.5 text-xs sm:text-sm border border-[#E2E8F0] rounded-xl focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15 outline-none transition-all">
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-[#0F172A] mb-1">
+                  Operating Timings &amp; Key Services <span class="text-red-500">*</span>
+                </label>
+                <textarea name="timings_services" id="form-timings" rows="3" required minlength="5" placeholder="e.g. 10:00 AM – 9:00 PM (Daily). Custom cakes, pastries, party decor." class="w-full px-3.5 py-2.5 text-xs sm:text-sm border border-[#E2E8F0] rounded-xl focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15 outline-none transition-all resize-none"></textarea>
+              </div>
+
+              <button type="submit" class="btn-emerald-sheen w-full bg-[#059669] hover:bg-[#047857] text-white py-3.5 px-6 rounded-xl font-bold text-sm shadow-sm cursor-pointer flex items-center justify-center gap-2">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>Send Verification Request via WhatsApp &rarr;</span>
+              </button>
+            </form>
+          </div>
+
+        </div>
+
+        <!-- Expanded 6-Question FAQ Accordion (#faq) -->
+        <div id="faq" class="max-w-3xl mx-auto space-y-8 reveal-wrap">
+          <div class="text-center space-y-1.5">
+            <div class="text-xs font-bold text-[#059669] uppercase tracking-wider">Frequently Asked Questions</div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0F172A] tracking-tight">
+              Everything You Need to Know
+            </h2>
+          </div>
+
+          <div class="space-y-3">
+            <div class="faq-item open">
+              <div class="faq-header">
+                <span class="text-sm sm:text-base font-bold text-[#0F172A]">
+                  1. What are the physical verification criteria for MZG Connect?
+                </span>
+                <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-[#475569] shrink-0"></i>
+              </div>
+              <div class="faq-content">
+                <div class="faq-body">
+                  Every business is visited in person by our team. We verify the physical storefront, photograph the shop and real items, confirm ownership, and test the working WhatsApp/phone number before publishing.
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-header">
+                <span class="text-sm sm:text-base font-bold text-[#0F172A]">
+                  2. Is MZG Connect really 0% commission for customers and shopkeepers?
+                </span>
+                <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-[#475569] shrink-0"></i>
+              </div>
+              <div class="faq-content">
+                <div class="faq-body">
+                  Yes, 100% free forever. We never add markups to item prices and never charge shopkeepers listing fees or per-order commissions. You deal and pay directly with the merchant.
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-header">
+                <span class="text-sm sm:text-base font-bold text-[#0F172A]">
+                  3. How does the live PKT "Open Now" timing engine work?
+                </span>
+                <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-[#475569] shrink-0"></i>
+              </div>
+              <div class="faq-content">
+                <div class="faq-body">
+                  Our status badge calculates live Pakistan Standard Time (UTC+5) against each shop's confirmed opening and closing schedule, alerting you if a shop is Open Now, Closing Soon (within 45 mins), or Closed.
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-header">
+                <span class="text-sm sm:text-base font-bold text-[#0F172A]">
+                  4. How do I use the Quick Inquiry Builder &amp; Shop Comparison tool?
+                </span>
+                <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-[#475569] shrink-0"></i>
+              </div>
+              <div class="faq-content">
+                <div class="faq-body">
+                  Open any shop's Detail Drawer and tick the items or services you want — clicking "Send Inquiry on WhatsApp" formats your selected list automatically. You can also tick "Compare" on up to 3 cards to compare distance, prices, and ratings side-by-side.
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-header">
+                <span class="text-sm sm:text-base font-bold text-[#0F172A]">
+                  5. How can a shopkeeper update timings, prices, or phone numbers?
+                </span>
+                <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-[#475569] shrink-0"></i>
+              </div>
+              <div class="faq-content">
+                <div class="faq-body">
+                  Shop owners can message our verification desk directly on WhatsApp (+92 342 7883728) anytime to update store timings, add new seasonal products, or confirm an updated phone number.
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-header">
+                <span class="text-sm sm:text-base font-bold text-[#0F172A]">
+                  6. How can I join or support the Digital Muzaffargarh initiative?
+                </span>
+                <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-[#475569] shrink-0"></i>
+              </div>
+              <div class="faq-content">
+                <div class="faq-body">
+                  Submit local businesses you trust through the form above, share direct shop links with friends and family, or reach out to our team under Sir Mudassir's Digital Muzaffargarh initiative.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Seamless Curved SVG Divider: #F3F7F5 -> Dark Slate Footer (#0F172A) -->
+      <div class="curve-divider" style="transform: translateY(1px);">
+        <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0,14 Q720,66 1440,14 L1440,60 L0,60 Z" fill="#0F172A"></path>
+        </svg>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =======================================================================
+       SECTION 6: CURVED DARK SLATE FOOTER (#0F172A)
+       ======================================================================= -->
+  <footer class="bg-[#0F172A] text-slate-400 pt-12 pb-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto space-y-10">
+      
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12">
+        
+        <div class="md:col-span-5 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-[#059669] flex items-center justify-center text-white">
+              <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+              </svg>
+            </div>
+            <span class="font-extrabold text-base tracking-tight text-white">MZG Connect</span>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-sm">
+            Muzaffargarh’s independent, physically verified business directory. Direct WhatsApp commerce, live store timings, and zero middleman markups.
+          </p>
+        </div>
+
+        <div class="md:col-span-3 space-y-3">
+          <div class="text-xs font-bold uppercase tracking-wider text-white">Quick Links</div>
+          <ul class="space-y-2 text-xs">
+            <li><a href="#home" class="hover:text-white transition-colors">Home</a></li>
+            <li><a href="#shops" class="hover:text-white transition-colors">All 10 Verified Shops</a></li>
+            <li><a href="products.html" class="hover:text-white transition-colors text-[#10B981]">Products Catalog</a></li>
+            <li><a href="#mission" class="hover:text-white transition-colors">About &amp; Mentor</a></li>
+            <li><a href="#list-business" class="hover:text-white transition-colors">List Business</a></li>
+            <li><a href="#faq" class="hover:text-white transition-colors">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4 space-y-3">
+          <div class="text-xs font-bold uppercase tracking-wider text-white">Markets &amp; Admin Desk</div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Qinwan Chowk &bull; Hassan Plaza &bull; Main Bazar &bull; Alipur Road &bull; Model Bazar &bull; Water Plant
+          </p>
+          <div class="space-y-2 pt-1 text-xs">
+            <a href="https://wa.me/923427883728" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-white hover:text-[#10B981] transition-colors">
+              <i data-lucide="message-circle" class="w-3.5 h-3.5 text-[#10B981]"></i>
+              <span>Admin WhatsApp: +92 342 7883728</span>
+            </a>
+            <div class="flex items-center gap-2 text-slate-300">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#10B981]"></i>
+              <span>Qinwan Chowk, Muzaffargarh, Punjab</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <div class="flex flex-col sm:flex-row items-center gap-2 text-center sm:text-left">
+          <span>&copy; 2026 MZG Connect.</span>
+          <span class="hidden sm:inline">&bull;</span>
+          <span class="text-[#10B981] font-medium">A Digital Muzaffargarh Initiative &bull; Developed under the guidance of Sir Mudassir Altaf</span>
+        </div>
+        <div class="flex items-center gap-4 text-[11px]">
+          <span>0% Commission</span>
+          <span>&bull;</span>
+          <a href="#home" class="hover:text-white transition-colors">Back to Top &uarr;</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- =======================================================================
+       FLOATING BOTTOM COMPARISON BAR (Visible when 2+ shops selected)
+       ======================================================================= -->
+  <div id="compare-bar" class="compare-bar hidden-bar fixed bottom-5 left-1/2 z-40 bg-[#0F172A] text-white px-4 py-3 rounded-2xl shadow-2xl border border-white/15 flex items-center gap-3 sm:gap-5 max-w-[92vw]">
+    <div class="flex items-center gap-2 text-xs font-bold">
+      <span class="w-2 h-2 rounded-full bg-[#10B981]"></span>
+      <span id="compare-bar-text">Compare Selected Shops (0)</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <button id="open-compare-modal-btn" class="bg-[#059669] hover:bg-[#047857] text-white px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer">
+        Compare Now
+      </button>
+      <button id="clear-compare-btn" class="text-xs text-slate-300 hover:text-white px-2 py-1.5 cursor-pointer">
+        Clear
+      </button>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       SIDE-BY-SIDE COMPARISON MODAL
+       ======================================================================= -->
+  <div id="compare-modal" class="modal-overlay closed fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[88vh] flex flex-col overflow-hidden shadow-2xl border border-[#E2E8F0]">
+      <div class="p-4 sm:p-5 border-b border-[#E2E8F0] flex items-center justify-between bg-[#F3F7F5]">
+        <div class="flex items-center gap-2">
+          <i data-lucide="columns-3" class="w-4 h-4 text-[#059669]"></i>
+          <h3 class="text-sm sm:text-base font-extrabold text-[#0F172A]">Side-by-Side Shop Comparison</h3>
+        </div>
+        <button id="close-compare-modal-btn" class="p-2 rounded-xl text-[#475569] hover:text-[#0F172A] hover:bg-white cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="compare-modal-body" class="p-4 sm:p-6 overflow-auto">
+        <!-- Dynamically populated comparison table -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       RICH SLIDE-OVER SHOP DETAIL DRAWER (440px)
+       ======================================================================= -->
+  <div id="shop-drawer-backdrop" class="drawer-backdrop closed fixed inset-0 bg-black/50 backdrop-blur-sm z-50"></div>
+  <aside id="shop-drawer" class="slide-drawer closed fixed top-0 right-0 bottom-0 w-full max-w-[460px] bg-white z-50 shadow-2xl flex flex-col border-l border-[#E2E8F0]">
+    
+    <!-- Drawer Header -->
+    <div class="p-4 border-b border-[#E2E8F0] flex items-center justify-between bg-[#F3F7F5]">
+      <div class="flex items-center gap-2">
+        <span class="pulse-emerald-dot"></span>
+        <span class="text-xs font-bold text-[#0F172A] tracking-tight uppercase">Verified Shop Profile</span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button id="drawer-share-btn" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white border border-[#E2E8F0] text-xs font-bold text-[#0F172A] hover:border-[#059669] transition-colors cursor-pointer" title="Copy Direct Shop Link">
+          <i data-lucide="share-2" class="w-3.5 h-3.5 text-[#059669]"></i>
+          <span>Share</span>
+        </button>
+        <button id="close-shop-drawer-btn" class="p-2 rounded-xl text-[#475569] hover:text-[#0F172A] hover:bg-white transition-all cursor-pointer" title="Close Drawer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Drawer Scrollable Body -->
+    <div class="flex-1 overflow-y-auto p-5 space-y-6">
+      
+      <!-- High-Res Photo -->
+      <div class="relative w-full aspect-[16/10] rounded-2xl overflow-hidden bg-[#F3F7F5] border border-[#E2E8F0]">
+        <img id="drawer-shop-img" src="" alt="Shop Preview" class="w-full h-full object-cover">
+        <div class="absolute bottom-3 left-3 z-10">
+          <span id="drawer-live-status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-white/95 backdrop-blur-md shadow-sm"></span>
+        </div>
+        <button id="drawer-bookmark-btn" class="absolute top-3 right-3 p-2 rounded-xl bg-white/90 backdrop-blur-md text-[#475569] hover:text-[#DC2626] shadow-sm transition-all cursor-pointer">
+          <i data-lucide="bookmark" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Title & Category Info -->
+      <div class="space-y-1">
+        <div class="flex items-center justify-between">
+          <span id="drawer-category-label" class="text-xs font-bold text-[#059669] uppercase tracking-wider"></span>
+          <span id="drawer-rating-badge" class="inline-flex items-center gap-1 text-xs font-bold text-[#D97706] bg-[#FEF3C7] px-2 py-0.5 rounded-md"></span>
+        </div>
+        <h2 id="drawer-shop-name" class="text-xl sm:text-2xl font-extrabold text-[#0F172A] tracking-tight"></h2>
+        <div class="flex items-center gap-1.5 text-xs text-[#475569] pt-0.5">
+          <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#059669]"></i>
+          <span id="drawer-landmark"></span>
+        </div>
+        <div id="drawer-verified-meta" class="flex flex-wrap items-center gap-2 pt-1.5 text-[11px] font-medium text-[#475569]"></div>
+      </div>
+
+      <!-- Physical Verification Audit Checklist -->
+      <div class="bg-[#ECFDF5] rounded-2xl p-4 border border-[#A7F3D0] space-y-2">
+        <div class="text-[11px] font-extrabold text-[#059669] uppercase tracking-wider">Physical Verification Audit</div>
+        <div class="grid grid-cols-2 gap-2 text-[11px] font-semibold text-[#0F172A]">
+          <div class="flex items-center gap-1.5"><span class="text-[#059669] font-bold">&#10003;</span> Visited in Person</div>
+          <div class="flex items-center gap-1.5"><span class="text-[#059669] font-bold">&#10003;</span> Real Owner Verified</div>
+          <div class="flex items-center gap-1.5"><span class="text-[#059669] font-bold">&#10003;</span> Working WhatsApp</div>
+          <div class="flex items-center gap-1.5"><span class="text-[#059669] font-bold">&#10003;</span> Authentic Pricing</div>
+        </div>
+      </div>
+
+      <!-- Timings, Contact & Address with Copy Buttons -->
+      <div class="bg-[#F3F7F5] rounded-2xl p-4 border border-[#E2E8F0] space-y-3 text-xs">
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-[#0F172A] flex items-center gap-1.5">
+            <i data-lucide="clock" class="w-3.5 h-3.5 text-[#059669]"></i> Weekly Timings
+          </span>
+          <span id="drawer-timings" class="text-[#475569] font-medium"></span>
+        </div>
+
+        <div class="flex items-center justify-between border-t border-[#E2E8F0] pt-2.5">
+          <span class="font-bold text-[#0F172A] flex items-center gap-1.5">
+            <i data-lucide="phone" class="w-3.5 h-3.5 text-[#059669]"></i> Phone / WhatsApp
+          </span>
+          <div class="flex items-center gap-2">
+            <span id="drawer-phone-display" class="text-[#475569] font-medium"></span>
+            <button id="drawer-copy-phone-btn" class="inline-flex items-center gap-1 text-[11px] font-bold text-[#0F172A] hover:bg-[#ECFDF5] bg-white border border-[#E2E8F0] px-2 py-0.5 rounded-md transition-colors cursor-pointer">
+              <i data-lucide="copy" class="w-3 h-3 text-[#059669]"></i>
+              <span>Copy</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="border-t border-[#E2E8F0] pt-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="text-[#475569] flex items-start gap-1.5">
+              <i data-lucide="navigation" class="w-3.5 h-3.5 text-[#059669] shrink-0 mt-0.5"></i>
+              <span id="drawer-full-address" class="leading-relaxed"></span>
+            </div>
+            <button id="drawer-copy-address-btn" class="shrink-0 inline-flex items-center gap-1 text-[11px] font-bold text-[#0F172A] hover:bg-[#ECFDF5] bg-white border border-[#E2E8F0] px-2 py-0.5 rounded-md transition-colors cursor-pointer">
+              <i data-lucide="copy" class="w-3 h-3 text-[#059669]"></i>
+              <span>Copy</span>
+            </button>
+          </div>
+          <a id="drawer-map-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[#059669] font-bold mt-2.5 hover:underline">
+            <span>Get Directions on Google Maps</span>
+            <i data-lucide="external-link" class="w-3 h-3"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Shop Story -->
+      <div class="space-y-1.5">
+        <h4 class="text-xs font-bold text-[#0F172A] uppercase tracking-wider">About This Business</h4>
+        <p id="drawer-description" class="text-xs sm:text-sm text-[#475569] leading-relaxed"></p>
+      </div>
+
+      <!-- Integrated Tick-Mark Product & Service Selection Cards -->
+      <div class="space-y-3 pt-2">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h4 class="text-xs font-bold text-[#0F172A] uppercase tracking-wider">Select Items / Services</h4>
+            <p class="text-[11px] text-[#475569]">Click any card to tick/untick for WhatsApp inquiry</p>
+          </div>
+          <span id="drawer-selected-count" class="text-[11px] font-bold text-[#059669] bg-[#ECFDF5] px-2.5 py-1 rounded-full shrink-0">0 Selected</span>
+        </div>
+
+        <a id="drawer-full-catalog-link" href="products.html" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#059669] hover:text-[#047857] hover:underline">
+          <span>View Full Store &amp; Products &rarr;</span>
+        </a>
+
+        <div id="drawer-products-list" class="space-y-2.5"></div>
+      </div>
+
+    </div>
+
+    <!-- Drawer Footer Actions -->
+    <div class="p-4 border-t border-[#E2E8F0] bg-white flex items-center gap-2.5">
+      <div id="drawer-unconfirmed-badge" class="hidden w-full text-center py-2.5 bg-[#F3F7F5] text-[#475569] rounded-xl text-xs font-bold border border-[#E2E8F0]">
+        Contact Updating &bull; In-Store Visit Only
+      </div>
+      <div id="drawer-actions-container" class="flex items-center gap-2.5 w-full">
+        <a id="drawer-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-emerald-sheen flex-1 flex items-center justify-center gap-2 bg-[#059669] hover:bg-[#047857] text-white py-3 px-4 rounded-xl font-bold text-xs shadow-sm">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span id="drawer-wa-btn-label">Send Inquiry on WhatsApp</span>
+        </a>
+        <a id="drawer-call-btn" href="#" class="flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl border border-[#E2E8F0] bg-[#0F172A] hover:bg-slate-800 text-xs font-bold text-white transition-all">
+          <i data-lucide="phone" class="w-4 h-4 text-[#10B981]"></i>
+          <span>Call</span>
+        </a>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- =======================================================================
+       SAVED SHOPS DRAWER (LocalStorage)
+       ======================================================================= -->
+  <div id="saved-drawer-backdrop" class="drawer-backdrop closed fixed inset-0 bg-black/50 backdrop-blur-sm z-50"></div>
+  <aside id="saved-drawer" class="slide-drawer closed fixed top-0 right-0 bottom-0 w-full max-w-[380px] bg-white z-50 shadow-2xl flex flex-col border-l border-[#E2E8F0]">
+    
+    <div class="p-4 border-b border-[#E2E8F0] flex items-center justify-between bg-[#F3F7F5]">
+      <div class="flex items-center gap-2">
+        <i data-lucide="bookmark" class="w-4 h-4 text-[#059669]"></i>
+        <span class="text-xs font-bold text-[#0F172A] tracking-tight uppercase">Saved Businesses (<span id="saved-drawer-count">0</span>)</span>
+      </div>
+      <button id="close-saved-drawer-btn" class="p-2 rounded-xl text-[#475569] hover:text-[#0F172A] hover:bg-white transition-all cursor-pointer">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <div id="saved-drawer-list" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+
+    <div class="p-4 border-t border-[#E2E8F0] bg-white">
+      <button id="clear-all-saved-btn" class="w-full py-2.5 px-4 text-xs font-semibold text-red-600 hover:bg-red-50 rounded-xl transition-all border border-red-200 cursor-pointer">
+        Clear All Saved
+      </button>
+    </div>
+
+  </aside>
+
+  <!-- =======================================================================
+       PRODUCT IMAGE LIGHTBOX MODAL
+       ======================================================================= -->
+  <div id="image-lightbox" class="modal-overlay closed fixed inset-0 z-[70] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="relative max-w-2xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl">
+      <button id="close-lightbox-btn" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-white/95 text-[#0F172A] hover:bg-white flex items-center justify-center shadow-md cursor-pointer" title="Close Preview">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div class="bg-[#0F172A] flex items-center justify-center max-h-[70vh] overflow-hidden">
+        <img id="lightbox-img" src="" alt="Product Preview" class="max-h-[70vh] w-auto object-contain">
+      </div>
+      <div class="p-4 bg-white flex items-center justify-between gap-4 border-t border-[#E2E8F0]">
+        <div class="min-w-0">
+          <h4 id="lightbox-title" class="text-sm font-bold text-[#0F172A] truncate"></h4>
+          <p id="lightbox-price" class="text-xs font-bold text-[#059669]"></p>
+        </div>
+        <a id="lightbox-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1.5 bg-[#059669] hover:bg-[#047857] text-white px-4 py-2 rounded-xl text-xs font-bold transition-colors">
+          <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+          <span>Inquire</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       FLOATING BACK TO TOP BUTTON
+       ======================================================================= -->
+  <button id="back-to-top-btn" aria-label="Back to Top" title="Back to Top">
+    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <!-- =======================================================================
+       TOAST NOTIFICATION PILL
+       ======================================================================= -->
+  <div id="toast-pill" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[80] bg-[#0F172A] text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300">
+    <i data-lucide="check" class="w-4 h-4 text-[#10B981]"></i>
+    <span id="toast-text">Action completed</span>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/data.js?v=19"></script>
+  <script src="js/app.js?v=19"></script>
+</body>
+</html>

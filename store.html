@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth bg-white text-[#111827]">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Merchant Storefront | MZG Connect</title>
+  <meta name="description" content="Dedicated merchant catalog and direct WhatsApp ordering on MZG Connect, Muzaffargarh.">
+
+  <!-- Favicon / Branding -->
+  <link rel="icon" type="image/png" href="images/logo.webp">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              emerald: '#059669',
+              'emerald-hover': '#047857',
+              mint: '#ECFDF5',
+              'mint-border': '#A7F3D0',
+              canvas: '#FFFFFF',
+              surface: '#F9FAFB',
+              slate: '#111827',
+              muted: '#4B5563',
+              border: '#E5E7EB',
+              whatsapp: '#16A34A',
+              'whatsapp-hover': '#15803D'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/style.css?v=12">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-white text-brand-slate font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-brand-mint selection:text-brand-emerald">
+
+  <!-- Fixed Header Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-brand-border px-4 sm:px-6 lg:px-8 py-3.5">
+    <nav class="max-w-6xl mx-auto flex items-center justify-between">
+      
+      <!-- Left: Back to Directory & Logo -->
+      <div class="flex items-center gap-3">
+        <a href="index.html#businesses" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-brand-border bg-brand-surface hover:bg-white text-xs font-semibold text-brand-slate transition-all" title="Return to Directory">
+          <i data-lucide="arrow-left" class="w-4 h-4 text-brand-emerald"></i>
+          <span>All Businesses</span>
+        </a>
+
+        <div class="h-4 w-px bg-brand-border hidden sm:block"></div>
+
+        <a href="index.html" class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-brand-emerald text-white flex items-center justify-center font-bold text-xs">
+            MC
+          </div>
+          <span class="font-extrabold text-sm text-brand-slate hidden sm:inline-block">MZG Connect</span>
+        </a>
+      </div>
+
+      <!-- Center: Store Name Chip -->
+      <div id="nav-store-chip" class="hidden md:flex items-center gap-2 px-3 py-1 bg-brand-surface border border-brand-border rounded-full text-xs font-medium text-brand-muted">
+        <i data-lucide="store" class="w-3.5 h-3.5 text-brand-emerald"></i>
+        <span id="nav-store-name" class="truncate max-w-[200px]">Storefront</span>
+      </div>
+
+      <!-- Right: Share & WhatsApp Action -->
+      <div class="flex items-center gap-2">
+        <button id="share-store-btn" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-brand-border text-xs font-medium text-brand-slate hover:bg-brand-surface cursor-pointer">
+          <i data-lucide="share-2" class="w-3.5 h-3.5 text-brand-emerald"></i>
+          <span class="hidden sm:inline">Share</span>
+        </button>
+
+        <a id="nav-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="bg-brand-whatsapp hover:bg-brand-whatsapp-hover text-white px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-xs">
+          <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+          <span>WhatsApp</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Storefront Content Container -->
+  <main class="flex-1 py-8 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto w-full">
+
+    <!-- Loading State Placeholder -->
+    <div id="store-loading-state" class="py-24 text-center">
+      <div class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-brand-mint border border-brand-mint-border text-brand-emerald animate-spin mb-3">
+        <i data-lucide="loader-2" class="w-5 h-5"></i>
+      </div>
+      <p class="font-bold text-base text-brand-slate">Loading Merchant Storefront...</p>
+    </div>
+
+    <!-- Error / Not Found State -->
+    <div id="store-not-found-state" class="hidden py-16 text-center bg-brand-surface border border-brand-border rounded-2xl p-8 max-w-lg mx-auto">
+      <div class="w-12 h-12 rounded-xl bg-brand-mint border border-brand-mint-border flex items-center justify-center text-brand-emerald mx-auto mb-3">
+        <i data-lucide="store" class="w-6 h-6"></i>
+      </div>
+      <h2 class="font-bold text-xl text-brand-slate">Merchant Storefront Not Found</h2>
+      <p class="text-xs text-brand-muted mt-1 max-w-md mx-auto">
+        The requested merchant could not be located in the verified directory.
+      </p>
+      <div class="mt-5 flex items-center justify-center gap-2">
+        <a href="index.html#businesses" class="bg-brand-emerald hover:bg-brand-emerald-hover text-white px-5 py-2.5 rounded-xl text-xs font-bold">
+          Explore All Businesses
+        </a>
+      </div>
+    </div>
+
+    <!-- Active Storefront View -->
+    <div id="store-view" class="hidden space-y-8">
+
+      <!-- Store Hero Banner -->
+      <section id="store-hero-section" class="rounded-2xl overflow-hidden border border-brand-border bg-white shadow-xs">
+        
+        <div id="store-cover-container" class="h-44 sm:h-56 relative w-full overflow-hidden bg-brand-surface">
+          <!-- Injected dynamically -->
+        </div>
+
+        <div class="p-6 sm:p-8 -mt-12 sm:-mt-16 relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+            
+            <div id="store-badge-avatar" class="w-20 h-20 rounded-2xl p-1 bg-white border border-brand-border shadow-md shrink-0 flex items-center justify-center">
+              <!-- Injected dynamically -->
+            </div>
+
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                <span id="store-category-pill" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand-surface border border-brand-border text-brand-emerald">
+                  <!-- Category -->
+                </span>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full badge-verified text-xs font-bold">
+                  ✓ Physically Verified
+                </span>
+                <span id="store-price-range" class="px-2.5 py-0.5 rounded-full bg-brand-surface border border-brand-border text-brand-muted text-xs font-medium">
+                  <!-- Price -->
+                </span>
+              </div>
+
+              <h1 id="store-title" class="font-extrabold text-2xl sm:text-3xl text-brand-slate">
+                <!-- Title -->
+              </h1>
+
+              <div class="flex flex-wrap items-center gap-3 text-xs text-brand-muted mt-1.5">
+                <div class="flex items-center gap-1 text-brand-emerald font-semibold">
+                  <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                  <span id="store-address">Muzaffargarh</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <a id="store-wa-primary-btn" href="#" target="_blank" rel="noopener noreferrer" class="bg-brand-whatsapp hover:bg-brand-whatsapp-hover text-white py-2.5 px-4 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-xs">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span>WhatsApp Shop</span>
+            </a>
+            <a id="store-call-btn" href="#" class="py-2.5 px-3 rounded-xl border border-brand-border bg-white text-brand-slate hover:bg-brand-surface text-xs font-bold flex items-center gap-1">
+              <i data-lucide="phone" class="w-3.5 h-3.5 text-brand-emerald"></i>
+              <span>Call</span>
+            </a>
+            <a id="store-maps-btn" href="#" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl border border-brand-border bg-white text-brand-slate hover:bg-brand-surface text-xs font-bold flex items-center gap-1">
+              <i data-lucide="navigation" class="w-3.5 h-3.5 text-brand-emerald"></i>
+              <span>Maps</span>
+            </a>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Products Catalog Section -->
+      <section id="catalog-section" class="space-y-4">
+        
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-extrabold text-xl text-brand-slate">Store Products & Catalog</h2>
+            <p class="text-xs text-brand-muted mt-0.5">Click any item to order directly via WhatsApp.</p>
+          </div>
+
+          <div class="w-full sm:w-64 relative">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-brand-muted absolute left-3 top-3"></i>
+            <input
+              id="product-search-input"
+              type="text"
+              placeholder="Search items in store..."
+              class="w-full pl-8 pr-3 py-2 bg-brand-surface border border-brand-border rounded-xl text-xs text-brand-slate focus:bg-white focus:border-brand-emerald outline-none"
+            >
+          </div>
+        </div>
+
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Injected dynamically -->
+        </div>
+
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- Clean Footer -->
+  <footer class="bg-brand-surface border-t border-brand-border text-brand-muted text-xs py-8 px-4 text-center">
+    <p>© 2026 MZG Connect • Physically Verified Muzaffargarh Network</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/data.js?v=12"></script>
+  <script src="js/store.js?v=12"></script>
+</body>
+</html>
