@@ -1,27 +1,27 @@
 /* ==========================================================================
    MZG Connect — Fresh Bright Emerald & Crisp White Stylesheet
-   - Primary Canvas: #FFFFFF & #F3F7F5 (Soft Pearl Mint-Grey)
+   - Primary Canvas: #FFFFFF & #F8FAFC (Soft Pearl Mint-Grey)
    - Brand Accent: #059669 & #10B981 | Soft Tint: #ECFDF5
-   - Typography & Structure: #0F172A (Deep Slate), #475569, #E2E8F0
+   - Typography & Structure: #111827 (Deep Slate), #4B5563, #E5E7EB
    - Zero-Lag 60fps Animations, 0ms Hover Delay
    ========================================================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --color-canvas: #F3F7F5;
+  --color-canvas: #F8FAFC;
   --color-surface: #FFFFFF;
-  --color-slate-dark: #0F172A;
-  --color-slate-muted: #475569;
-  --color-border: #E2E8F0;
+  --color-slate-dark: #111827;
+  --color-slate-muted: #4B5563;
+  --color-border: #E5E7EB;
 
   --color-emerald: #059669;
   --color-emerald-bright: #10B981;
   --color-emerald-hover: #047857;
   --color-mint: #ECFDF5;
 
-  --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.045);
-  --shadow-card-hover: 0 22px 42px -12px rgba(5, 150, 105, 0.16), 0 0 0 1px rgba(5, 150, 105, 0.25);
+  --shadow-card: 0 2px 14px rgba(17, 24, 39, 0.04);
+  --shadow-card-hover: 0 20px 38px -10px rgba(17, 24, 39, 0.12), 0 0 0 1px rgba(5, 150, 105, 0.22);
 }
 
 *, *::before, *::after {
@@ -118,7 +118,7 @@ h1, h2, h3, h4, h5, h6 {
   position: relative;
   font-size: 13px;
   font-weight: 600;
-  color: #475569;
+  color: #4B5563;
   transition: color 0.16s ease;
   padding: 8px 11px;
   cursor: pointer;
@@ -126,7 +126,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .nav-link:hover {
-  color: #0F172A;
+  color: #111827;
 }
 
 .nav-link.active {
@@ -177,7 +177,7 @@ h1, h2, h3, h4, h5, h6 {
    Section 1 — Bright High-Energy Editorial Hero
    ========================================================================== */
 .bright-hero {
-  background: linear-gradient(180deg, #ECFDF5 0%, #FFFFFF 100%);
+  background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
   position: relative;
 }
 
@@ -310,13 +310,13 @@ h1, h2, h3, h4, h5, h6 {
   cursor: pointer;
   border: 1px solid var(--color-border);
   background-color: #FFFFFF;
-  color: #475569;
+  color: #4B5563;
   white-space: nowrap;
 }
 
 .filter-tab-pill:hover {
   border-color: #059669;
-  color: #0F172A;
+  color: #111827;
 }
 
 .filter-tab-pill.active {
@@ -423,19 +423,19 @@ h1, h2, h3, h4, h5, h6 {
 
 .status-closed {
   background-color: #F1F5F9;
-  color: #475569;
-  border: 1px solid #E2E8F0;
+  color: #4B5563;
+  border: 1px solid #E5E7EB;
 }
 
 /* ==========================================================================
-   Section 4 — Sir Mudassir Dark Slate Leadership Card (#0F172A)
+   Section 4 — Sir Mudassir Dark Slate Leadership Card (#111827)
    ========================================================================== */
 .mentorship-card {
-  background-color: #0F172A;
+  background-color: #111827;
   border-radius: 24px;
   padding: 32px;
-  border: 1px solid rgba(16, 185, 129, 0.3);
-  box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.22);
+  border: 1px solid rgba(5, 150, 105, 0.35);
+  box-shadow: 0 24px 48px -12px rgba(17, 24, 39, 0.2);
   position: relative;
   overflow: hidden;
 }
@@ -509,7 +509,7 @@ h1, h2, h3, h4, h5, h6 {
 .faq-body {
   padding: 0 20px 18px;
   font-size: 13px;
-  color: #475569;
+  color: #4B5563;
   line-height: 1.65;
 }
 
@@ -587,7 +587,7 @@ h1, h2, h3, h4, h5, h6 {
   width: 46px;
   height: 46px;
   border-radius: 9999px;
-  background-color: #0F172A;
+  background-color: #111827;
   color: #FFFFFF;
   display: flex;
   align-items: center;
@@ -621,7 +621,7 @@ h1, h2, h3, h4, h5, h6 {
    Integrated Tick-Mark Product Cards (Drawer & Products Page)
    ========================================================================== */
 .product-select-card {
-  border: 1px solid #E2E8F0;
+  border: 1px solid #E5E7EB;
   background-color: #FFFFFF;
   border-radius: 16px;
   cursor: pointer;

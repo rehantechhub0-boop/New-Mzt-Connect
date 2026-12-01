@@ -38,7 +38,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Market & Directory Controls
   const headerSearchJumpBtn = document.getElementById('header-search-jump-btn');
-  const trendingPicksGrid = document.getElementById('trending-picks-grid');
   const marketCards = document.querySelectorAll('.market-pill-card');
   const shopsGrid = document.getElementById('shops-grid');
   const shopsCountBadge = document.getElementById('shops-count-badge');
@@ -274,12 +273,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (filtered.length === 0) {
       shopsGrid.innerHTML = `
-        <div class="col-span-1 md:col-span-2 lg:col-span-3 py-16 text-center space-y-4 bg-white rounded-3xl border border-[#E2E8F0] p-8">
+        <div class="col-span-1 md:col-span-2 lg:col-span-3 py-16 text-center space-y-4 bg-white rounded-3xl border border-[#E5E7EB] p-8">
           <div class="w-14 h-14 rounded-full bg-[#ECFDF5] text-[#059669] flex items-center justify-center mx-auto">
             <i data-lucide="search-x" class="w-7 h-7"></i>
           </div>
-          <h3 class="text-lg font-bold text-[#0F172A]">No matching businesses</h3>
-          <p class="text-xs sm:text-sm text-[#475569] max-w-md mx-auto">
+          <h3 class="text-lg font-bold text-[#111827]">No matching businesses</h3>
+          <p class="text-xs sm:text-sm text-[#4B5563] max-w-md mx-auto">
             Try clearing your search or switching category/area filters to view all 10 physically verified shops.
           </p>
           <button id="reset-all-filters-btn" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#059669] hover:bg-[#047857] text-white text-xs font-bold transition-colors cursor-pointer">
@@ -307,7 +306,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <article id="shop-card-${shop.id}" class="business-card card-enter group" style="animation-delay: ${index * 45}ms;">
           
           <!-- Photo Media -->
-          <div class="relative w-full aspect-[4/3] bg-[#F3F7F5] overflow-hidden cursor-pointer card-title-trigger" data-shop-id="${shop.id}">
+          <div class="relative w-full aspect-[4/3] bg-[#F8FAFC] overflow-hidden cursor-pointer card-title-trigger" data-shop-id="${shop.id}">
             <img
               src="${shop.image || 'images/logo.webp'}"
               alt="${shop.name} in Muzaffargarh"
@@ -317,7 +316,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none"></div>
 
             <!-- Top Left: Rating Pill -->
-            <div class="absolute top-3 left-3 z-10 flex items-center gap-1 bg-white/95 backdrop-blur-md px-2.5 py-1 rounded-full text-xs font-bold text-[#0F172A] shadow-sm">
+            <div class="absolute top-3 left-3 z-10 flex items-center gap-1 bg-white/95 backdrop-blur-md px-2.5 py-1 rounded-full text-xs font-bold text-[#111827] shadow-sm">
               <span class="text-[#D97706]">&#9733;</span>
               <span>${shop.rating.toFixed(1)}</span>
             </div>
@@ -328,7 +327,7 @@ document.addEventListener('DOMContentLoaded', () => {
               data-shop-id="${shop.id}"
               title="${isSaved ? 'Remove from Saved' : 'Save Business'}"
             >
-              <i data-lucide="bookmark" class="w-4 h-4 ${isSaved ? 'text-red-600 fill-red-600' : 'text-[#475569]'}"></i>
+              <i data-lucide="bookmark" class="w-4 h-4 ${isSaved ? 'text-red-600 fill-red-600' : 'text-[#4B5563]'}"></i>
             </button>
           </div>
 
@@ -338,10 +337,10 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="space-y-2.5">
               <!-- Top Meta Row: Category + Live Status -->
               <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-bold text-[#475569] uppercase tracking-wider truncate">
+                <span class="text-[11px] font-bold text-[#4B5563] uppercase tracking-wider truncate">
                   ${shop.category}
                 </span>
-                <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold ${live.status === 'open' ? 'text-[#059669]' : live.status === 'closing-soon' ? 'text-[#B45309]' : 'text-[#475569]'} shrink-0">
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold ${live.status === 'open' ? 'text-[#059669]' : live.status === 'closing-soon' ? 'text-[#B45309]' : 'text-[#4B5563]'} shrink-0">
                   ${live.status === 'open'
                     ? `<span class="pulse-emerald-dot"></span>`
                     : `<span class="w-1.5 h-1.5 rounded-full ${live.dotClass}"></span>`
@@ -351,7 +350,7 @@ document.addEventListener('DOMContentLoaded', () => {
               </div>
 
               <!-- Shop Name + Verified Checkmark -->
-              <h3 class="text-[19px] font-bold text-[#0F172A] group-hover:text-[#059669] transition-colors leading-snug cursor-pointer card-title-trigger flex items-center gap-1.5" data-shop-id="${shop.id}">
+              <h3 class="text-[19px] font-bold text-[#111827] group-hover:text-[#059669] transition-colors leading-snug cursor-pointer card-title-trigger flex items-center gap-1.5" data-shop-id="${shop.id}">
                 <span class="truncate">${shop.name}</span>
                 <svg class="w-4 h-4 text-[#059669] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-label="Verified Business">
                   <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1.2 14.2l-3.5-3.5 1.4-1.4 2.1 2.1 5.3-5.3 1.4 1.4-6.7 6.7z"/>
@@ -359,30 +358,30 @@ document.addEventListener('DOMContentLoaded', () => {
               </h3>
 
               <!-- Landmark + Price Range + Delivery/Pickup Micro-Badge -->
-              <div class="space-y-1.5 text-xs text-[#475569]">
+              <div class="space-y-1.5 text-xs text-[#4B5563]">
                 <div class="flex items-center gap-1.5">
                   <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#059669] shrink-0"></i>
                   <span class="truncate">${shop.landmark}</span>
                 </div>
                 <div class="flex items-center justify-between gap-2 text-[11px]">
-                  <span class="font-semibold text-[#0F172A]">${shop.priceRange || 'Local Rates'}</span>
-                  <span class="px-2 py-0.5 rounded-md bg-[#F3F7F5] text-[#475569] font-medium border border-[#E2E8F0]">${deliveryMode}</span>
+                  <span class="font-semibold text-[#111827]">${shop.priceRange || 'Local Rates'}</span>
+                  <span class="px-2 py-0.5 rounded-md bg-[#F8FAFC] text-[#4B5563] font-medium border border-[#E5E7EB]">${deliveryMode}</span>
                 </div>
               </div>
             </div>
 
             <!-- Card Footer: View Details + WhatsApp + Compare Toggle -->
-            <div class="pt-3 border-t border-[#E2E8F0]/70 space-y-2">
+            <div class="pt-3 border-t border-[#E5E7EB]/70 space-y-2">
               <div class="flex items-center gap-2">
                 <button
-                  class="btn-open-drawer flex-1 py-2.5 px-3 rounded-xl bg-[#0F172A] hover:bg-slate-800 text-white text-xs font-bold transition-colors cursor-pointer"
+                  class="btn-open-drawer flex-1 py-2.5 px-3 rounded-xl bg-[#111827] hover:bg-slate-800 text-white text-xs font-bold transition-colors cursor-pointer"
                   data-shop-id="${shop.id}"
                 >
                   View Details${productsCount > 0 ? ` (${productsCount})` : ''}
                 </button>
 
                 ${shop.hasUnconfirmedContact ? `
-                  <div class="py-2.5 px-3 rounded-xl bg-[#F3F7F5] text-[#475569] text-center text-xs font-semibold border border-[#E2E8F0] shrink-0">
+                  <div class="py-2.5 px-3 rounded-xl bg-[#F8FAFC] text-[#4B5563] text-center text-xs font-semibold border border-[#E5E7EB] shrink-0">
                     Contact Updating
                   </div>
                 ` : `
@@ -400,7 +399,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
               <!-- Subtle Compare Toggle -->
               <button
-                class="btn-toggle-compare w-full py-1.5 rounded-lg text-[11px] font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${isCompared ? 'bg-[#ECFDF5] text-[#059669] border border-[#A7F3D0]' : 'text-[#475569] hover:bg-[#F3F7F5]'}"
+                class="btn-toggle-compare w-full py-1.5 rounded-lg text-[11px] font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${isCompared ? 'bg-[#ECFDF5] text-[#059669] border border-[#A7F3D0]' : 'text-[#4B5563] hover:bg-[#F8FAFC]'}"
                 data-shop-id="${shop.id}"
               >
                 <i data-lucide="${isCompared ? 'check-square' : 'square'}" class="w-3.5 h-3.5"></i>
@@ -502,14 +501,14 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse min-w-[540px]">
           <thead>
-            <tr class="border-b border-[#E2E8F0]">
-              <th class="py-3 px-3 text-xs font-bold text-[#475569] uppercase w-36">Attribute</th>
+            <tr class="border-b border-[#E5E7EB]">
+              <th class="py-3 px-3 text-xs font-bold text-[#4B5563] uppercase w-36">Attribute</th>
               ${selected.map(s => `
                 <th class="py-3 px-3">
                   <div class="flex items-center gap-2.5">
-                    <img src="${s.image}" alt="${s.name}" class="w-10 h-10 rounded-lg object-cover border border-[#E2E8F0]">
+                    <img src="${s.image}" alt="${s.name}" class="w-10 h-10 rounded-lg object-cover border border-[#E5E7EB]">
                     <div>
-                      <div class="text-sm font-extrabold text-[#0F172A]">${s.name}</div>
+                      <div class="text-sm font-extrabold text-[#111827]">${s.name}</div>
                       <div class="text-[11px] font-semibold text-[#059669]">${s.category}</div>
                     </div>
                   </div>
@@ -517,36 +516,36 @@ document.addEventListener('DOMContentLoaded', () => {
               `).join('')}
             </tr>
           </thead>
-          <tbody class="divide-y divide-[#E2E8F0] text-xs">
+          <tbody class="divide-y divide-[#E5E7EB] text-xs">
             <tr>
-              <td class="py-3.5 px-3 font-bold text-[#0F172A]">Distance</td>
-              ${selected.map(s => `<td class="py-3.5 px-3 text-[#475569] font-medium">${getDistanceLabel(s)}</td>`).join('')}
+              <td class="py-3.5 px-3 font-bold text-[#111827]">Distance</td>
+              ${selected.map(s => `<td class="py-3.5 px-3 text-[#4B5563] font-medium">${getDistanceLabel(s)}</td>`).join('')}
             </tr>
             <tr>
-              <td class="py-3.5 px-3 font-bold text-[#0F172A]">Price Range</td>
-              ${selected.map(s => `<td class="py-3.5 px-3 font-semibold text-[#0F172A]">${s.priceRange || 'Local Rates'}</td>`).join('')}
+              <td class="py-3.5 px-3 font-bold text-[#111827]">Price Range</td>
+              ${selected.map(s => `<td class="py-3.5 px-3 font-semibold text-[#111827]">${s.priceRange || 'Local Rates'}</td>`).join('')}
             </tr>
             <tr>
-              <td class="py-3.5 px-3 font-bold text-[#0F172A]">Live PKT Status</td>
+              <td class="py-3.5 px-3 font-bold text-[#111827]">Live PKT Status</td>
               ${selected.map(s => {
                 const live = getShopLiveStatus(s);
                 return `<td class="py-3.5 px-3"><span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${live.class}">${live.label}</span></td>`;
               }).join('')}
             </tr>
             <tr>
-              <td class="py-3.5 px-3 font-bold text-[#0F172A]">Rating</td>
-              ${selected.map(s => `<td class="py-3.5 px-3 font-bold text-[#0F172A]"><span class="text-[#D97706]">&#9733;</span> ${s.rating.toFixed(1)} (${s.reviewsCount} reviews)</td>`).join('')}
+              <td class="py-3.5 px-3 font-bold text-[#111827]">Rating</td>
+              ${selected.map(s => `<td class="py-3.5 px-3 font-bold text-[#111827]"><span class="text-[#D97706]">&#9733;</span> ${s.rating.toFixed(1)} (${s.reviewsCount} reviews)</td>`).join('')}
             </tr>
             <tr>
-              <td class="py-3.5 px-3 font-bold text-[#0F172A]">Delivery / Pickup</td>
-              ${selected.map(s => `<td class="py-3.5 px-3 text-[#475569]">${getDeliveryMode(s)}</td>`).join('')}
+              <td class="py-3.5 px-3 font-bold text-[#111827]">Delivery / Pickup</td>
+              ${selected.map(s => `<td class="py-3.5 px-3 text-[#4B5563]">${getDeliveryMode(s)}</td>`).join('')}
             </tr>
             <tr>
-              <td class="py-3.5 px-3 font-bold text-[#0F172A]">Direct Action</td>
+              <td class="py-3.5 px-3 font-bold text-[#111827]">Direct Action</td>
               ${selected.map(s => `
                 <td class="py-3.5 px-3">
                   ${s.hasUnconfirmedContact
-                    ? `<span class="inline-block px-3 py-1.5 rounded-lg bg-[#F3F7F5] text-[#475569] font-semibold">Contact Updating</span>`
+                    ? `<span class="inline-block px-3 py-1.5 rounded-lg bg-[#F8FAFC] text-[#4B5563] font-semibold">Contact Updating</span>`
                     : `<a href="https://wa.me/${s.whatsapp}?text=${encodeURIComponent(`Assalam-o-Alaikum ${s.name}, maine MZG Connect par aapki shop dekhi.`)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-[#059669] hover:bg-[#047857] text-white px-3.5 py-2 rounded-xl font-bold transition-colors"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i><span>WhatsApp</span></a>`
                   }
                 </td>
@@ -607,7 +606,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <span>${shop.verifiedDate || 'Physically Verified'}</span>
         </span>
         <span class="text-[#CBD5E1]">&bull;</span>
-        <span>Owner/Contact: <strong class="text-[#0F172A]">${shop.contactPerson || 'Owner'}</strong></span>
+        <span>Owner/Contact: <strong class="text-[#111827]">${shop.contactPerson || 'Owner'}</strong></span>
       `;
     }
 
@@ -694,15 +693,15 @@ document.addEventListener('DOMContentLoaded', () => {
             <img
               src="${item.image}"
               alt="${item.name}"
-              class="w-14 h-14 rounded-xl object-cover shrink-0 border border-[#E2E8F0] cursor-zoom-in product-lightbox-trigger hover:opacity-90 transition-opacity"
+              class="w-14 h-14 rounded-xl object-cover shrink-0 border border-[#E5E7EB] cursor-zoom-in product-lightbox-trigger hover:opacity-90 transition-opacity"
               data-product-idx="${item.productIdx}"
               loading="lazy"
               title="Click to enlarge"
             >
           ` : ''}
           <div class="flex-1 min-w-0 space-y-0.5">
-            <h5 class="text-xs font-bold text-[#0F172A] truncate">${item.name}</h5>
-            <p class="text-[11px] text-[#475569] line-clamp-1">${item.description}</p>
+            <h5 class="text-xs font-bold text-[#111827] truncate">${item.name}</h5>
+            <p class="text-[11px] text-[#4B5563] line-clamp-1">${item.description}</p>
             <div class="text-xs font-semibold text-[#059669]">${item.price}</div>
           </div>
           <div class="tick-circle" aria-hidden="true">
@@ -736,7 +735,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       });
     } else {
-      drawerProductsList.innerHTML = `<div class="text-xs text-[#475569] italic p-4 text-center bg-[#F3F7F5] rounded-xl border border-[#E2E8F0]">Contact storekeeper on WhatsApp for daily availability.</div>`;
+      drawerProductsList.innerHTML = `<div class="text-xs text-[#4B5563] italic p-4 text-center bg-[#F8FAFC] rounded-xl border border-[#E5E7EB]">Contact storekeeper on WhatsApp for daily availability.</div>`;
     }
 
     updateDrawerWhatsAppLink(shop);
@@ -865,7 +864,7 @@ document.addEventListener('DOMContentLoaded', () => {
     recentlyViewedList.innerHTML = recentShops.map(shop => `
       <button
         type="button"
-        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#F3F7F5] hover:bg-[#ECFDF5] border border-[#E2E8F0] hover:border-[#059669] text-xs font-semibold text-[#0F172A] transition-colors cursor-pointer"
+        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#F8FAFC] hover:bg-[#ECFDF5] border border-[#E5E7EB] hover:border-[#059669] text-xs font-semibold text-[#111827] transition-colors cursor-pointer"
         onclick="window.mzgApp.openShop(${shop.id})"
       >
         <img src="${shop.image}" alt="${shop.name}" class="w-4 h-4 rounded-full object-cover">
@@ -930,11 +929,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (savedShops.length === 0) {
       savedDrawerList.innerHTML = `
         <div class="py-16 text-center space-y-3">
-          <div class="w-12 h-12 rounded-full bg-[#F3F7F5] text-[#475569] flex items-center justify-center mx-auto">
+          <div class="w-12 h-12 rounded-full bg-[#F8FAFC] text-[#4B5563] flex items-center justify-center mx-auto">
             <i data-lucide="bookmark" class="w-5 h-5"></i>
           </div>
-          <h4 class="text-sm font-bold text-[#0F172A]">No saved businesses yet</h4>
-          <p class="text-xs text-[#475569] max-w-xs mx-auto">Click the bookmark icon on any shop card to save it here.</p>
+          <h4 class="text-sm font-bold text-[#111827]">No saved businesses yet</h4>
+          <p class="text-xs text-[#4B5563] max-w-xs mx-auto">Click the bookmark icon on any shop card to save it here.</p>
         </div>
       `;
       refreshIcons();
@@ -942,12 +941,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     savedDrawerList.innerHTML = savedShops.map(shop => `
-      <div class="p-3 rounded-xl border border-[#E2E8F0] bg-[#F3F7F5] flex items-center gap-3">
-        <img src="${shop.image || 'images/logo.webp'}" alt="${shop.name}" class="w-12 h-12 rounded-lg object-cover shrink-0 border border-[#E2E8F0]">
+      <div class="p-3 rounded-xl border border-[#E5E7EB] bg-[#F8FAFC] flex items-center gap-3">
+        <img src="${shop.image || 'images/logo.webp'}" alt="${shop.name}" class="w-12 h-12 rounded-lg object-cover shrink-0 border border-[#E5E7EB]">
         <div class="flex-1 min-w-0">
           <span class="text-[10px] font-bold text-[#059669] uppercase">${shop.category}</span>
-          <h5 class="text-xs font-bold text-[#0F172A] truncate">${shop.name}</h5>
-          <p class="text-[11px] text-[#475569] truncate">${shop.landmark}</p>
+          <h5 class="text-xs font-bold text-[#111827] truncate">${shop.name}</h5>
+          <p class="text-[11px] text-[#4B5563] truncate">${shop.landmark}</p>
         </div>
         <div class="flex items-center gap-1 shrink-0">
           <button class="p-1.5 rounded-lg text-[#059669] hover:bg-[#ECFDF5] cursor-pointer" onclick="window.mzgApp.openShopFromSaved(${shop.id})" title="View Details">
@@ -1132,33 +1131,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 180);
   }
 
-  function renderTrendingPicks() {
-    if (!trendingPicksGrid) return;
-    const featuredIds = [1, 2, 4, 6];
-    const picks = featuredIds
-      .map(id => businesses.find(b => b.id === id))
-      .filter(b => b && b.products && b.products.length > 0)
-      .map(b => ({ shop: b, item: b.products[0] }));
-
-    trendingPicksGrid.innerHTML = picks.map(({ shop, item }) => `
-      <article class="hover-lift bg-white rounded-2xl border border-[#E2E8F0] overflow-hidden flex flex-col cursor-pointer" onclick="window.mzgApp.openShop(${shop.id})">
-        <div class="relative w-full aspect-[4/3] bg-[#F3F7F5] overflow-hidden">
-          <img src="${item.image || shop.image}" alt="${item.name}" loading="lazy" class="w-full h-full object-cover">
-          <div class="absolute top-2.5 left-2.5 bg-white/95 backdrop-blur-sm px-2.5 py-0.5 rounded-full text-[10px] font-bold text-[#059669] shadow-sm">
-            ${shop.name}
-          </div>
-        </div>
-        <div class="p-3.5 space-y-1">
-          <h4 class="text-xs font-bold text-[#0F172A] truncate">${item.name}</h4>
-          <div class="flex items-center justify-between text-[11px]">
-            <span class="font-bold text-[#059669]">${item.price}</span>
-            <span class="text-[#475569] font-medium">View &rarr;</span>
-          </div>
-        </div>
-      </article>
-    `).join('');
-  }
-
   function setupEventListeners() {
     if (headerSearchJumpBtn) {
       headerSearchJumpBtn.addEventListener('click', () => {
@@ -1287,11 +1259,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const dot = filterOpenNowBtn.querySelector('.indicator-dot');
     if (state.onlyOpenNow) {
       filterOpenNowBtn.classList.add('bg-[#059669]', 'border-[#059669]', 'text-white');
-      filterOpenNowBtn.classList.remove('bg-white', 'text-[#475569]', 'border-[#E2E8F0]');
+      filterOpenNowBtn.classList.remove('bg-white', 'text-[#4B5563]', 'border-[#E5E7EB]');
       if (dot) dot.className = 'w-2 h-2 rounded-full bg-white animate-pulse indicator-dot';
     } else {
       filterOpenNowBtn.classList.remove('bg-[#059669]', 'border-[#059669]', 'text-white');
-      filterOpenNowBtn.classList.add('bg-white', 'text-[#475569]', 'border-[#E2E8F0]');
+      filterOpenNowBtn.classList.add('bg-white', 'text-[#4B5563]', 'border-[#E5E7EB]');
       if (dot) dot.className = 'w-2 h-2 rounded-full bg-gray-300 indicator-dot';
     }
   }
@@ -1332,7 +1304,6 @@ document.addEventListener('DOMContentLoaded', () => {
   setInterval(updatePKTClock, 30000);
   updateSavedBadgeCount();
   renderRecentlyViewed();
-  renderTrendingPicks();
   setupEventListeners();
   renderDirectory();
   initScrollSpy();

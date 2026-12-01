@@ -171,9 +171,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (items.length === 0) {
       catalogGrid.innerHTML = `
-        <div class="col-span-full py-16 text-center space-y-3 bg-white rounded-3xl border border-[#E2E8F0] p-8">
-          <h3 class="text-lg font-bold text-[#0F172A]">No matching items found</h3>
-          <p class="text-xs sm:text-sm text-[#475569]">Try resetting your shop or category filters.</p>
+        <div class="col-span-full py-16 text-center space-y-3 bg-white rounded-3xl border border-[#E5E7EB] p-8">
+          <h3 class="text-lg font-bold text-[#111827]">No matching items found</h3>
+          <p class="text-xs sm:text-sm text-[#4B5563]">Try resetting your shop or category filters.</p>
           <button id="empty-reset-btn" class="px-5 py-2.5 rounded-xl bg-[#059669] text-white text-xs font-bold cursor-pointer">
             Show All Items
           </button>
@@ -188,7 +188,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const isSelected = state.selectedKeys.has(item.uid);
       return `
         <article class="product-select-card business-card ${isSelected ? 'selected' : ''} flex flex-col justify-between overflow-hidden" data-uid="${item.uid}">
-          <div class="relative w-full aspect-[4/3] bg-[#F3F7F5] overflow-hidden">
+          <div class="relative w-full aspect-[4/3] bg-[#F8FAFC] overflow-hidden">
             <img src="${item.image}" alt="${item.name}" loading="lazy" class="w-full h-full object-cover">
             <div class="absolute top-2.5 left-2.5 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full text-[10px] font-bold text-[#059669] shadow-sm">
               ${item.shopName}
@@ -197,8 +197,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
           <div class="p-4 flex-1 flex items-center justify-between gap-3">
             <div class="min-w-0 space-y-1">
-              <h3 class="text-xs sm:text-sm font-bold text-[#0F172A] truncate">${item.name}</h3>
-              <p class="text-[11px] text-[#475569] line-clamp-1">${item.description}</p>
+              <h3 class="text-xs sm:text-sm font-bold text-[#111827] truncate">${item.name}</h3>
+              <p class="text-[11px] text-[#4B5563] line-clamp-1">${item.description}</p>
               <div class="text-xs font-semibold text-[#059669]">${item.price}</div>
             </div>
 
@@ -274,16 +274,16 @@ document.addEventListener('DOMContentLoaded', () => {
       const waUrl = `https://wa.me/${shop.whatsapp}?text=${encodeURIComponent(msg)}`;
 
       return `
-        <div class="p-4 rounded-2xl border border-[#E2E8F0] bg-[#F3F7F5] space-y-2.5">
+        <div class="p-4 rounded-2xl border border-[#E5E7EB] bg-[#F8FAFC] space-y-2.5">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-sm font-extrabold text-[#0F172A]">${shop.name}</span>
+            <span class="text-sm font-extrabold text-[#111827]">${shop.name}</span>
             <span class="text-[11px] font-semibold text-[#059669]">${items.length} Item${items.length > 1 ? 's' : ''}</span>
           </div>
-          <ul class="text-xs text-[#475569] space-y-1 list-disc list-inside">
-            ${items.map(i => `<li><strong class="text-[#0F172A]">${i.name}</strong> — ${i.price}</li>`).join('')}
+          <ul class="text-xs text-[#4B5563] space-y-1 list-disc list-inside">
+            ${items.map(i => `<li><strong class="text-[#111827]">${i.name}</strong> — ${i.price}</li>`).join('')}
           </ul>
           ${shop.hasUnconfirmedContact
-            ? `<div class="text-xs font-semibold text-[#475569] bg-white border border-[#E2E8F0] rounded-xl py-2 px-3 text-center">Contact Updating • In-Store Visit Only</div>`
+            ? `<div class="text-xs font-semibold text-[#4B5563] bg-white border border-[#E5E7EB] rounded-xl py-2 px-3 text-center">Contact Updating • In-Store Visit Only</div>`
             : `<a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 bg-[#059669] hover:bg-[#047857] text-white py-2.5 px-4 rounded-xl text-xs font-bold transition-colors"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i><span>Message ${shop.name} on WhatsApp</span></a>`
           }
         </div>
