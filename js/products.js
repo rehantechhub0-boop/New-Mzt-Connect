@@ -57,6 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // DOM Elements
   const header = document.getElementById('main-header');
+  const sideDockNav = document.getElementById('side-dock-nav');
   const scrollProgressBar = document.getElementById('scroll-progress-bar');
   const backToTopBtn = document.getElementById('back-to-top-btn');
   const mobileMenuToggleBtn = document.getElementById('mobile-menu-toggle-btn');
@@ -184,31 +185,57 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    catalogGrid.innerHTML = items.map(item => {
-      const isSelected = state.selectedKeys.has(item.uid);
+    // Group items cleanly by Category (zero mixed-up list)
+    const groupedByCategory = new Map();
+    items.forEach(item => {
+      const cat = item.shopCategory || 'Other';
+      if (!groupedByCategory.has(cat)) groupedByCategory.set(cat, []);
+      groupedByCategory.get(cat).push(item);
+    });
+
+    catalogGrid.innerHTML = Array.from(groupedByCategory.entries()).map(([catName, catItems]) => {
+      const shopNames = [...new Set(catItems.map(i => i.shopName))].join(', ');
       return `
-        <article class="product-select-card business-card ${isSelected ? 'selected' : ''} flex flex-col justify-between overflow-hidden" data-uid="${item.uid}">
-          <div class="relative w-full aspect-[4/3] bg-[#F8FAFC] overflow-hidden">
-            <img src="${item.image}" alt="${item.name}" loading="lazy" class="w-full h-full object-cover">
-            <div class="absolute top-2.5 left-2.5 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full text-[10px] font-bold text-[#059669] shadow-sm">
-              ${item.shopName}
+        <section class="space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-[#E5E7EB]">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#059669]"></span>
+              <h2 class="text-lg sm:text-xl font-extrabold text-[#111827] tracking-tight">${catName}</h2>
+              <span class="px-2.5 py-0.5 rounded-full bg-[#ECFDF5] text-[#059669] text-[11px] font-bold">${catItems.length} Item${catItems.length > 1 ? 's' : ''}</span>
             </div>
+            <span class="text-xs font-medium text-[#4B5563]">${shopNames}</span>
           </div>
 
-          <div class="p-4 flex-1 flex items-center justify-between gap-3">
-            <div class="min-w-0 space-y-1">
-              <h3 class="text-xs sm:text-sm font-bold text-[#111827] truncate">${item.name}</h3>
-              <p class="text-[11px] text-[#4B5563] line-clamp-1">${item.description}</p>
-              <div class="text-xs font-semibold text-[#059669]">${item.price}</div>
-            </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+            ${catItems.map((item, idx) => {
+              const isSelected = state.selectedKeys.has(item.uid);
+              return `
+                <article class="product-select-card business-card card-enter ${isSelected ? 'selected' : ''} flex flex-col justify-between overflow-hidden" data-uid="${item.uid}" style="animation-delay: ${Math.min(idx * 30, 240)}ms;">
+                  <div class="relative w-full aspect-[4/3] bg-[#F8FAFC] overflow-hidden">
+                    <img src="${item.image}" alt="${item.name}" loading="lazy" class="w-full h-full object-cover">
+                    <div class="absolute top-2.5 left-2.5 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full text-[10px] font-bold text-[#059669] shadow-sm">
+                      ${item.shopName}
+                    </div>
+                  </div>
 
-            <div class="tick-circle" aria-hidden="true">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
-            </div>
+                  <div class="p-4 flex-1 flex items-center justify-between gap-3">
+                    <div class="min-w-0 space-y-1">
+                      <h3 class="text-xs sm:text-sm font-bold text-[#111827] truncate">${item.name}</h3>
+                      <p class="text-[11px] text-[#4B5563] line-clamp-1">${item.description}</p>
+                      <div class="text-xs font-semibold text-[#059669]">${item.price}</div>
+                    </div>
+
+                    <div class="tick-circle" aria-hidden="true">
+                      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                      </svg>
+                    </div>
+                  </div>
+                </article>
+              `;
+            }).join('')}
           </div>
-        </article>
+        </section>
       `;
     }).join('');
 
@@ -359,7 +386,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     window.addEventListener('scroll', () => {
       const scrollY = window.scrollY;
-      if (header) header.classList.toggle('scrolled', scrollY > 20);
+      const isDocked = scrollY > 180;
+      if (header) header.classList.toggle('docked-side', isDocked);
+      if (sideDockNav) sideDockNav.classList.toggle('visible', isDocked);
       if (scrollProgressBar) {
         const docHeight = document.documentElement.scrollHeight - window.innerHeight;
         const pct = docHeight > 0 ? Math.min((scrollY / docHeight) * 100, 100) : 0;

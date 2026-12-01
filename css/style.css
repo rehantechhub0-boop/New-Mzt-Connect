@@ -52,18 +52,28 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* ==========================================================================
-   60fps Scroll Reveal Wrapper (Separated from .business-card hover)
+   60fps Varied Section Reveal Animations (GPU-only, Zero Overflow)
    ========================================================================== */
-.reveal-wrap {
+.reveal-wrap,
+.reveal-left,
+.reveal-right,
+.reveal-scale {
   opacity: 0;
-  transform: translateY(20px);
   transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
 }
 
-.reveal-wrap.active {
+.reveal-wrap { transform: translateY(20px); }
+.reveal-left { transform: translateX(-24px); }
+.reveal-right { transform: translateX(24px); }
+.reveal-scale { transform: scale(0.95); }
+
+.reveal-wrap.active,
+.reveal-left.active,
+.reveal-right.active,
+.reveal-scale.active {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate(0, 0) scale(1);
 }
 
 .delay-1 { transition-delay: 70ms; }
@@ -99,19 +109,122 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* ==========================================================================
-   Sticky Frosted Header (68px)
+   VIP Floating Capsule Header & Scroll-Triggered Side Dock
    ========================================================================== */
-.header-glass {
-  height: 68px;
-  background-color: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--color-border);
-  transition: box-shadow 0.2s ease;
+.capsule-header-wrap {
+  position: sticky;
+  top: 12px;
+  z-index: 40;
+  padding: 0 16px;
+  pointer-events: none;
+  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.header-glass.scrolled {
-  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+.capsule-header {
+  pointer-events: auto;
+  max-width: 1180px;
+  margin: 0 auto;
+  height: 62px;
+  padding: 0 14px 0 18px;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(5, 150, 105, 0.22);
+  box-shadow: 0 12px 32px -8px rgba(17, 24, 39, 0.10), 0 0 0 1px rgba(5, 150, 105, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+@media (min-width: 1024px) {
+  .capsule-header-wrap.docked-side {
+    opacity: 0;
+    transform: translateY(-24px) scale(0.96);
+    pointer-events: none;
+  }
+}
+
+/* Floating Vertical Side Capsule Dock (Appears on Desktop Scroll) */
+.side-dock-nav {
+  position: fixed;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%) translateX(28px) scale(0.94);
+  z-index: 45;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 8px;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(5, 150, 105, 0.24);
+  box-shadow: 0 16px 40px -10px rgba(17, 24, 39, 0.16), 0 0 0 1px rgba(5, 150, 105, 0.08);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1), transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 1024px) {
+  .side-dock-nav {
+    display: flex;
+  }
+  .side-dock-nav.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(-50%) translateX(0) scale(1);
+  }
+}
+
+.side-dock-item {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #4B5563;
+  transition: background-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+  cursor: pointer;
+}
+
+.side-dock-item:hover {
+  background-color: #ECFDF5;
+  color: #059669;
+  transform: scale(1.06);
+}
+
+.side-dock-item.active {
+  background-color: #059669;
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.35);
+}
+
+.side-dock-tooltip {
+  position: absolute;
+  right: 52px;
+  background-color: #111827;
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(6px);
+  pointer-events: none;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+  box-shadow: 0 8px 18px rgba(17, 24, 39, 0.2);
+}
+
+.side-dock-item:hover .side-dock-tooltip {
+  opacity: 1;
+  transform: translateX(0);
 }
 
 .nav-link {
@@ -119,35 +232,27 @@ h1, h2, h3, h4, h5, h6 {
   font-size: 13px;
   font-weight: 600;
   color: #4B5563;
-  transition: color 0.16s ease;
-  padding: 8px 11px;
+  transition: color 0.16s ease, background-color 0.16s ease;
+  padding: 7px 13px;
+  border-radius: 9999px;
   cursor: pointer;
   white-space: nowrap;
 }
 
 .nav-link:hover {
   color: #111827;
+  background-color: rgba(255, 255, 255, 0.8);
 }
 
 .nav-link.active {
-  color: #059669;
+  color: #FFFFFF;
+  background-color: #059669;
   font-weight: 700;
+  box-shadow: 0 2px 10px rgba(5, 150, 105, 0.28);
 }
 
 .nav-link::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 11px;
-  right: 11px;
-  height: 2px;
-  border-radius: 9999px;
-  background-color: transparent;
-  transition: background-color 0.2s ease;
-}
-
-.nav-link.active::after {
-  background-color: #059669;
+  display: none;
 }
 
 /* ==========================================================================

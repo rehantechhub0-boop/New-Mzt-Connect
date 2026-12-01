@@ -29,6 +29,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Cache DOM Elements
   const header = document.getElementById('main-header');
+  const sideDockNav = document.getElementById('side-dock-nav');
+  const sideDockItems = document.querySelectorAll('.side-dock-item[data-section]');
+  const sideDockSavedBtn = document.getElementById('side-dock-saved-btn');
   const navLinks = document.querySelectorAll('.nav-link');
   const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
   const mobileMenuSheet = document.getElementById('mobile-menu-sheet');
@@ -986,8 +989,12 @@ document.addEventListener('DOMContentLoaded', () => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           const id = entry.target.id;
+          const navTarget = (id === 'markets') ? 'shops' : id;
           navLinks.forEach(link => {
-            link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+            link.classList.toggle('active', link.getAttribute('href') === `#${navTarget}`);
+          });
+          sideDockItems.forEach(item => {
+            item.classList.toggle('active', item.dataset.section === navTarget);
           });
         }
       });
@@ -998,7 +1005,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
   window.addEventListener('scroll', () => {
     const scrollY = window.scrollY;
-    if (header) header.classList.toggle('scrolled', scrollY > 20);
+    const isDocked = scrollY > 180;
+
+    if (header) {
+      header.classList.toggle('docked-side', isDocked);
+    }
+    if (sideDockNav) {
+      sideDockNav.classList.toggle('visible', isDocked);
+    }
 
     if (scrollProgressBar) {
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -1018,7 +1032,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function initScrollReveal() {
-    const reveals = document.querySelectorAll('.reveal-wrap');
+    const reveals = document.querySelectorAll('.reveal-wrap, .reveal-left, .reveal-right, .reveal-scale');
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) entry.target.classList.add('active');
@@ -1214,6 +1228,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (openSavedDrawerBtn) openSavedDrawerBtn.addEventListener('click', openSavedDrawer);
+    if (sideDockSavedBtn) sideDockSavedBtn.addEventListener('click', openSavedDrawer);
     if (closeSavedDrawerBtn) closeSavedDrawerBtn.addEventListener('click', closeSavedDrawer);
     if (savedDrawerBackdrop) savedDrawerBackdrop.addEventListener('click', closeSavedDrawer);
     if (clearAllSavedBtn) {
