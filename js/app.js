@@ -37,6 +37,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const openSavedDrawerBtn = document.getElementById('open-saved-drawer-btn');
 
   // Market & Directory Controls
+  const headerSearchJumpBtn = document.getElementById('header-search-jump-btn');
+  const trendingPicksGrid = document.getElementById('trending-picks-grid');
   const marketCards = document.querySelectorAll('.market-pill-card');
   const shopsGrid = document.getElementById('shops-grid');
   const shopsCountBadge = document.getElementById('shops-count-badge');
@@ -294,7 +296,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    shopsGrid.innerHTML = filtered.map((shop) => {
+    shopsGrid.innerHTML = filtered.map((shop, index) => {
       const live = getShopLiveStatus(shop);
       const isSaved = state.savedShopIds.includes(shop.id);
       const isCompared = state.compareShopIds.includes(shop.id);
@@ -302,7 +304,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const deliveryMode = getDeliveryMode(shop);
 
       return `
-        <article id="shop-card-${shop.id}" class="business-card group">
+        <article id="shop-card-${shop.id}" class="business-card card-enter group" style="animation-delay: ${index * 45}ms;">
           
           <!-- Photo Media -->
           <div class="relative w-full aspect-[4/3] bg-[#F3F7F5] overflow-hidden cursor-pointer card-title-trigger" data-shop-id="${shop.id}">
@@ -1130,7 +1132,40 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 180);
   }
 
+  function renderTrendingPicks() {
+    if (!trendingPicksGrid) return;
+    const featuredIds = [1, 2, 4, 6];
+    const picks = featuredIds
+      .map(id => businesses.find(b => b.id === id))
+      .filter(b => b && b.products && b.products.length > 0)
+      .map(b => ({ shop: b, item: b.products[0] }));
+
+    trendingPicksGrid.innerHTML = picks.map(({ shop, item }) => `
+      <article class="hover-lift bg-white rounded-2xl border border-[#E2E8F0] overflow-hidden flex flex-col cursor-pointer" onclick="window.mzgApp.openShop(${shop.id})">
+        <div class="relative w-full aspect-[4/3] bg-[#F3F7F5] overflow-hidden">
+          <img src="${item.image || shop.image}" alt="${item.name}" loading="lazy" class="w-full h-full object-cover">
+          <div class="absolute top-2.5 left-2.5 bg-white/95 backdrop-blur-sm px-2.5 py-0.5 rounded-full text-[10px] font-bold text-[#059669] shadow-sm">
+            ${shop.name}
+          </div>
+        </div>
+        <div class="p-3.5 space-y-1">
+          <h4 class="text-xs font-bold text-[#0F172A] truncate">${item.name}</h4>
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="font-bold text-[#059669]">${item.price}</span>
+            <span class="text-[#475569] font-medium">View &rarr;</span>
+          </div>
+        </div>
+      </article>
+    `).join('');
+  }
+
   function setupEventListeners() {
+    if (headerSearchJumpBtn) {
+      headerSearchJumpBtn.addEventListener('click', () => {
+        document.getElementById('shops')?.scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => shopsSearchInput?.focus(), 350);
+      });
+    }
     filterGroupPills.forEach(pill => {
       pill.addEventListener('click', () => {
         filterGroupPills.forEach(p => p.classList.remove('active'));
@@ -1297,6 +1332,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setInterval(updatePKTClock, 30000);
   updateSavedBadgeCount();
   renderRecentlyViewed();
+  renderTrendingPicks();
   setupEventListeners();
   renderDirectory();
   initScrollSpy();

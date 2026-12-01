@@ -3,8 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MZG Connect — Verified Local Businesses in Muzaffargarh</title>
-  <meta name="description" content="Ultra-fast, physically verified local business directory for Muzaffargarh starting around Qinwan Chowk. Real shop timings, interactive WhatsApp inquiry builder, and zero middleman.">
+  <title>MZG Connect — Verified Local Businesses in Muzaffargarh Main City</title>
+  <meta name="description" content="Ultra-fast, physically verified local business directory for Muzaffargarh Main City. Real shop timings, interactive WhatsApp inquiry builder, and zero middleman.">
+
+  <!-- OpenGraph / WhatsApp Link Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MZG Connect — Muzaffargarh Main City Verified Businesses">
+  <meta property="og:description" content="Explore physically verified local shops across Muzaffargarh Main City. Real photos, live PKT timings, and direct WhatsApp ordering with 0% commission.">
+  <meta property="og:image" content="images/aliza-cake.webp">
+  <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" type="image/png" href="images/logo.webp">
 
@@ -46,14 +53,28 @@
   <!-- Top Scroll Progress Bar (3px #059669) -->
   <div id="scroll-progress-bar"></div>
 
+  <!-- Top Commercial Utility Strip -->
+  <div class="bg-[#0F172A] text-slate-300 text-[11px] font-medium py-1.5 px-4 sm:px-6 lg:px-8 border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2 truncate">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#10B981] shrink-0"></span>
+        <span class="truncate"><strong class="text-white">Muzaffargarh Main City</strong> &bull; 10 Physically Verified Businesses &bull; 0% Commission</span>
+      </div>
+      <a href="https://wa.me/923427883728" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 text-[#34D399] hover:text-white transition-colors shrink-0 font-semibold">
+        <i data-lucide="phone" class="w-3 h-3"></i>
+        <span>Verification Desk: +92 342 7883728</span>
+      </a>
+    </div>
+  </div>
+
   <!-- =======================================================================
-       HEADER (68px Height, Frosted Glass, Bright Emerald & Crisp Slate)
+       HEADER (Executive Pill-Dock Navigation, Bright Emerald & Crisp Slate)
        ======================================================================= -->
   <header id="main-header" class="header-glass sticky top-0 z-40 w-full flex items-center px-4 sm:px-6 lg:px-8">
-    <div class="max-w-7xl mx-auto w-full flex items-center justify-between">
+    <div class="max-w-7xl mx-auto w-full flex items-center justify-between gap-4">
       
-      <a href="#home" class="flex items-center gap-3 group cursor-pointer">
-        <div class="w-10 h-10 rounded-xl bg-[#059669] flex items-center justify-center text-white shadow-sm group-hover:bg-[#047857] transition-colors">
+      <a href="#home" class="flex items-center gap-3 group cursor-pointer shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#059669] to-[#047857] flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform">
           <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
             <polyline points="9 22 9 12 15 12 15 22"></polyline>
@@ -64,11 +85,11 @@
             <span class="font-extrabold text-base tracking-tight text-[#0F172A]">MZG Connect</span>
             <span class="pulse-emerald-dot" title="Live System"></span>
           </div>
-          <span class="text-[10px] font-bold text-[#059669] tracking-wider uppercase">Muzaffargarh &bull; Verified</span>
+          <span class="text-[10px] font-bold text-[#059669] tracking-wider uppercase">Muzaffargarh Main City</span>
         </div>
       </a>
 
-      <nav class="hidden lg:flex items-center gap-1">
+      <nav class="hidden lg:flex items-center gap-1 bg-[#F3F7F5] p-1 rounded-2xl border border-[#E2E8F0]">
         <a href="#home" class="nav-link active">Home</a>
         <a href="#shops" class="nav-link">Shops</a>
         <a href="products.html" class="nav-link">Products</a>
@@ -76,7 +97,11 @@
         <a href="#faq" class="nav-link">FAQ</a>
       </nav>
 
-      <div class="flex items-center gap-2 sm:gap-3">
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="header-search-jump-btn" class="hidden sm:flex items-center justify-center w-9 h-9 rounded-xl border border-[#E2E8F0] bg-white text-[#475569] hover:text-[#059669] hover:border-[#059669] transition-all cursor-pointer" title="Quick Search Shops">
+          <i data-lucide="search" class="w-4 h-4"></i>
+        </button>
+
         <button id="open-saved-drawer-btn" class="flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#E2E8F0] bg-white text-xs font-semibold text-[#0F172A] hover:bg-[#F3F7F5] transition-all cursor-pointer" title="View Saved Businesses">
           <i data-lucide="bookmark" class="w-4 h-4 text-[#059669]"></i>
           <span class="hidden sm:inline">Saved</span>
@@ -126,7 +151,7 @@
             <!-- Live Pill -->
             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#A7F3D0] text-xs font-bold text-[#059669] shadow-sm">
               <span class="pulse-emerald-dot"></span>
-              <span>Muzaffargarh &bull; 10 Physically Verified Shops</span>
+              <span>Muzaffargarh Main City &bull; 10 Physically Verified Shops</span>
             </div>
 
             <!-- Bold Deep Slate H1 with Fresh Emerald Accent (NO Squiggly Underline) -->
@@ -136,7 +161,7 @@
 
             <!-- Crisp Value Proposition -->
             <p class="text-sm sm:text-base md:text-[17px] text-[#475569] max-w-xl font-normal leading-relaxed">
-              Direct WhatsApp ordering, live PKT shop timings, and authentic local prices from physically visited storefronts around Qinwan Chowk — zero middleman, zero extra fees.
+              Direct WhatsApp ordering, live PKT shop timings, and authentic local prices from physically visited storefronts across Muzaffargarh Main City — zero middleman, zero extra fees.
             </p>
 
             <!-- 2 Action Buttons -->
@@ -244,14 +269,14 @@
          ===================================================================== -->
     <div class="bg-[#F3F7F5] pb-0">
       
-      <!-- SECTION 2: Interactive Muzaffargarh Market Coverage Strip -->
+      <!-- SECTION 2: Interactive Muzaffargarh Main City Market Coverage Strip -->
       <section id="markets" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-8">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5 reveal-wrap">
           <div>
-            <span class="text-[11px] font-bold text-[#059669] uppercase tracking-wider">City Market Coverage</span>
+            <span class="text-[11px] font-bold text-[#059669] uppercase tracking-wider">Main City Coverage</span>
             <h2 class="text-xl sm:text-2xl font-extrabold text-[#0F172A] tracking-tight">Browse by Muzaffargarh Market</h2>
           </div>
-          <p class="text-xs text-[#475569]">Click any market to filter shops &amp; check walking distance from Qinwan Chowk</p>
+          <p class="text-xs text-[#475569]">Click any market to filter verified shops across Muzaffargarh Main City</p>
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 reveal-wrap delay-1">
@@ -308,6 +333,24 @@
             <div class="text-[11px] font-semibold text-[#059669]">1 Shop</div>
             <div class="text-[10px] text-[#475569]">400m Walk</div>
           </button>
+        </div>
+      </section>
+
+      <!-- TRENDING LOCAL PICKS SHOWCASE STRIP -->
+      <section id="trending-picks" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5 reveal-wrap">
+          <div>
+            <span class="text-[11px] font-bold text-[#059669] uppercase tracking-wider">Signature Products</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-[#0F172A] tracking-tight">Trending Picks in Muzaffargarh Main City</h2>
+          </div>
+          <a href="products.html" class="text-xs font-bold text-[#059669] hover:underline inline-flex items-center gap-1">
+            <span>View Full Catalog</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+
+        <div id="trending-picks-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 reveal-wrap delay-1">
+          <!-- Populated dynamically via js/app.js -->
         </div>
       </section>
 
@@ -385,7 +428,7 @@
               </select>
 
               <select id="shops-sort-select" class="px-3 py-1.5 text-xs font-semibold text-[#0F172A] bg-[#F3F7F5] border border-[#E2E8F0] rounded-xl focus:border-[#059669] outline-none cursor-pointer">
-                <option value="nearest">Sort: Nearest to Qinwan Chowk</option>
+                <option value="nearest">Sort: Main City Core First</option>
                 <option value="rating">Sort: Highest Rated</option>
                 <option value="open-first">Sort: Open Now First</option>
                 <option value="name">Sort: A–Z</option>
@@ -436,7 +479,7 @@
 
             <div class="space-y-3 text-xs sm:text-sm text-[#475569] leading-relaxed">
               <div>
-                <strong class="text-[#0F172A]">Who We Are:</strong> A ground-level Digital Muzaffargarh initiative solving dead phone numbers, inaccurate map pins, and outdated shop timings across Qinwan Chowk and neighboring markets.
+                <strong class="text-[#0F172A]">Who We Are:</strong> A ground-level Digital Muzaffargarh initiative solving dead phone numbers, inaccurate map pins, and outdated shop timings across Muzaffargarh Main City.
               </div>
               <div>
                 <strong class="text-[#0F172A]">4-Point Physical Verification Standard:</strong> Every listed shop is visited in person, photographed on-site, confirmed with its real owner, and checked for live PKT operating hours.
@@ -497,6 +540,118 @@
 
         </div>
 
+        <!-- Visual 4-Step Physical Verification Guide -->
+        <div class="pt-10 border-t border-[#E2E8F0] space-y-6 reveal-wrap">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold text-[#059669] uppercase tracking-wider">Verification Visual Guide</span>
+              <h3 class="text-xl font-extrabold text-[#0F172A]">How Every Shop Earns the Verified Badge</h3>
+            </div>
+            <span class="text-xs font-medium text-[#475569]">100% Ground-Level Inspection Standard</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="hover-lift p-5 rounded-2xl bg-[#F3F7F5] border border-[#E2E8F0] space-y-2.5">
+              <div class="flex items-center justify-between">
+                <div class="w-9 h-9 rounded-xl bg-white text-[#059669] flex items-center justify-center shadow-sm">
+                  <i data-lucide="footprints" class="w-4 h-4"></i>
+                </div>
+                <span class="text-xs font-extrabold text-[#059669]">01</span>
+              </div>
+              <h4 class="text-sm font-bold text-[#0F172A]">In-Person Store Visit</h4>
+              <p class="text-xs text-[#475569] leading-relaxed">Physically walked Muzaffargarh Main City markets to confirm active storefronts.</p>
+            </div>
+
+            <div class="hover-lift p-5 rounded-2xl bg-[#F3F7F5] border border-[#E2E8F0] space-y-2.5">
+              <div class="flex items-center justify-between">
+                <div class="w-9 h-9 rounded-xl bg-white text-[#059669] flex items-center justify-center shadow-sm">
+                  <i data-lucide="camera" class="w-4 h-4"></i>
+                </div>
+                <span class="text-xs font-extrabold text-[#059669]">02</span>
+              </div>
+              <h4 class="text-sm font-bold text-[#0F172A]">Real Storefront &amp; Item Photos</h4>
+              <p class="text-xs text-[#475569] leading-relaxed">Genuine photos of shops and real products with zero stock or fake imagery.</p>
+            </div>
+
+            <div class="hover-lift p-5 rounded-2xl bg-[#F3F7F5] border border-[#E2E8F0] space-y-2.5">
+              <div class="flex items-center justify-between">
+                <div class="w-9 h-9 rounded-xl bg-white text-[#059669] flex items-center justify-center shadow-sm">
+                  <i data-lucide="phone-call" class="w-4 h-4"></i>
+                </div>
+                <span class="text-xs font-extrabold text-[#059669]">03</span>
+              </div>
+              <h4 class="text-sm font-bold text-[#0F172A]">Owner &amp; WhatsApp Test</h4>
+              <p class="text-xs text-[#475569] leading-relaxed">Working phone &amp; WhatsApp lines tested directly; unconfirmed lines marked honestly.</p>
+            </div>
+
+            <div class="hover-lift p-5 rounded-2xl bg-[#F3F7F5] border border-[#E2E8F0] space-y-2.5">
+              <div class="flex items-center justify-between">
+                <div class="w-9 h-9 rounded-xl bg-white text-[#059669] flex items-center justify-center shadow-sm">
+                  <i data-lucide="clock" class="w-4 h-4"></i>
+                </div>
+                <span class="text-xs font-extrabold text-[#059669]">04</span>
+              </div>
+              <h4 class="text-sm font-bold text-[#0F172A]">Live PKT Timings</h4>
+              <p class="text-xs text-[#475569] leading-relaxed">Real-time Pakistan Standard Time status so you never visit a closed shutter.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Voices of Muzaffargarh (Authentic Verified Merchant Highlights) -->
+        <div class="pt-10 border-t border-[#E2E8F0] space-y-6 reveal-wrap">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold text-[#059669] uppercase tracking-wider">Voices of Muzaffargarh</span>
+              <h3 class="text-xl font-extrabold text-[#0F172A]">Featured Local Businesses in Muzaffargarh Main City</h3>
+            </div>
+            <span class="text-xs font-medium text-[#475569]">100% Real Verified Shop Profiles</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="hover-lift p-5 rounded-2xl bg-white border border-[#E2E8F0] space-y-3 cursor-pointer" onclick="window.mzgApp?.openShop(1)">
+              <div class="flex items-center gap-3">
+                <img src="images/aliza-cake.webp" alt="Aliza Cake" class="w-12 h-12 rounded-xl object-cover border border-[#E2E8F0]">
+                <div>
+                  <h4 class="text-sm font-bold text-[#0F172A]">Aliza Cake</h4>
+                  <p class="text-[11px] font-semibold text-[#059669]">Home Bakery &bull; &#9733; 4.9 (54)</p>
+                </div>
+              </div>
+              <p class="text-xs text-[#475569] leading-relaxed">
+                "Artisanal custom birthday cakes, bento celebration boxes, and fresh desserts — direct WhatsApp orders with 37 catalog items."
+              </p>
+              <div class="text-[11px] font-semibold text-[#0F172A]">10:00 AM – 10:00 PM &bull; Starting Rs. 950+</div>
+            </div>
+
+            <div class="hover-lift p-5 rounded-2xl bg-white border border-[#E2E8F0] space-y-3 cursor-pointer" onclick="window.mzgApp?.openShop(2)">
+              <div class="flex items-center gap-3">
+                <img src="images/she-jewelers.webp" alt="She Jewelers" class="w-12 h-12 rounded-xl object-cover border border-[#E2E8F0]">
+                <div>
+                  <h4 class="text-sm font-bold text-[#0F172A]">She Jewelers</h4>
+                  <p class="text-[11px] font-semibold text-[#059669]">Boutique &bull; &#9733; 4.8 (39)</p>
+                </div>
+              </div>
+              <p class="text-xs text-[#475569] leading-relaxed">
+                "Bridal jewelry sets, Turkish silver rings, and traditional bangles at Hassan Plaza, Muzaffargarh Main City."
+              </p>
+              <div class="text-[11px] font-semibold text-[#0F172A]">11:00 AM – 09:30 PM &bull; Rs. 200 – Rs. 20,000</div>
+            </div>
+
+            <div class="hover-lift p-5 rounded-2xl bg-white border border-[#E2E8F0] space-y-3 cursor-pointer" onclick="window.mzgApp?.openShop(4)">
+              <div class="flex items-center gap-3">
+                <img src="images/flavor-bazar.webp" alt="Flavor Bazar Pizza Shop" class="w-12 h-12 rounded-xl object-cover border border-[#E2E8F0]">
+                <div>
+                  <h4 class="text-sm font-bold text-[#0F172A]">Flavor Bazar Pizza Shop</h4>
+                  <p class="text-[11px] font-semibold text-[#059669]">Restaurant &bull; &#9733; 4.7 (68)</p>
+                </div>
+              </div>
+              <p class="text-xs text-[#475569] leading-relaxed">
+                "Freshly baked crown crust pizzas, zinger burgers, and family deals on Alipur Road, Muzaffargarh Main City."
+              </p>
+              <div class="text-[11px] font-semibold text-[#0F172A]">01:00 PM – 12:00 AM &bull; Rs. 420 – Rs. 1,950</div>
+            </div>
+          </div>
+        </div>
+
         <!-- Bottom Row: 3-Stage City Expansion Roadmap (Clean Horizontal Bar) -->
         <div class="pt-10 border-t border-[#E2E8F0] space-y-6 reveal-wrap">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -504,16 +659,16 @@
               <span class="text-[11px] font-bold text-[#059669] uppercase tracking-wider">City Expansion Roadmap</span>
               <h3 class="text-xl font-extrabold text-[#0F172A]">Scaling Digital Muzaffargarh</h3>
             </div>
-            <span class="text-xs font-medium text-[#475569]">From Qinwan Chowk to Citywide Coverage</span>
+            <span class="text-xs font-medium text-[#475569]">From Main City Core to Citywide Coverage</span>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="p-5 rounded-2xl bg-[#ECFDF5] border border-[#A7F3D0] space-y-2">
+            <div class="hover-lift p-5 rounded-2xl bg-[#ECFDF5] border border-[#A7F3D0] space-y-2">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-extrabold text-[#059669] uppercase tracking-wider">Phase 1 &bull; Live Now</span>
                 <span class="pulse-emerald-dot"></span>
               </div>
-              <h4 class="text-sm font-bold text-[#0F172A]">Qinwan Chowk &amp; Hassan Plaza Core</h4>
+              <h4 class="text-sm font-bold text-[#0F172A]">Muzaffargarh Main City Core</h4>
               <p class="text-xs text-[#475569] leading-relaxed">
                 10 physically verified core businesses with real photos, live PKT timings, and interactive WhatsApp ordering.
               </p>
@@ -568,7 +723,7 @@
               </h3>
 
               <p class="text-xs sm:text-sm text-[#ECFDF5] leading-relaxed">
-                Join Qinwan Chowk and citywide merchants on MZG Connect. Customers discover your shop and message you directly on WhatsApp.
+                Join Muzaffargarh Main City merchants on MZG Connect. Customers discover your shop and message you directly on WhatsApp.
               </p>
 
               <div class="space-y-3 pt-2 text-xs sm:text-sm text-white">
@@ -830,7 +985,7 @@
             </a>
             <div class="flex items-center gap-2 text-slate-300">
               <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#10B981]"></i>
-              <span>Qinwan Chowk, Muzaffargarh, Punjab</span>
+              <span>Muzaffargarh Main City, Punjab</span>
             </div>
           </div>
         </div>
